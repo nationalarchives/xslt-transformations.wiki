@@ -52,7 +52,10 @@ within `DeliverableUnit` at the path:
 #### NEW DeliverableUnit Elements Added Logic
 
 ```XML
-<DeliverableUnit namespace="http://www.tessella.com/XIP/v4">
+<DeliverableUnit
+  xmlns="http://www.tessella.com/XIP/v4"
+  xmlns:tna="http://nationalarchives.gov.uk/metadata/tna#"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
     
   <!--
     Creates a new DeliverableUnitRef element,
@@ -116,9 +119,73 @@ within `DeliverableUnit` at the path:
     Create a new Metadata element
   -->
   <Metadata schemaURI="http://nationalarchives.gov.uk/metadata/tna#">
-    <!-- WORK IN PROGRESS -->
+    <tna:metadata>
+      <rdf:RDF>
+        <tna:BornDigitalRecord>
+          <tna:cataloguing>
+            <tna:Cataloguing>
+              <!--
+                1. Copy All Original RDF/XML Elements,
+                   Up Until the Element "heldBy".
+                   Two examples of this RDF/XML data is included below
+              -->
+              <tna:collectionIdentifier rdf:datatype="xs:string">FOCOM</tna:collectionIdentifier>
+              <tna:batchIdentifier rdf:datatype="xs:string">FCO37Y21HB002</tna:batchIdentifier>
+                      
+               <!--
+                 2. Hard Code/Write Out the tna:heldBy Element
+               -->
+               <tna:heldBy>The National Archives, Kew</tna:heldBy>
+                      
+               <!--
+                 3.  Copy All Original RDF Elements,
+                     AFTER the original Element "heldBy".
+               -->
+               </tna:Cataloguing>
+             </tna:cataloguing>
+           </tna:BornDigitalRecord>
+         </rdf:RDF>
+          
+         <!--
+           Finally, the "closure" element is NOT copied from
+           the original "DeliverableUnit" element we were focusing
+           on, but instead we copy the closure from a File element
+           else-where in the XIP File at the XPath: XIP/Files/File.
+            
+           The closure comes from the "File" element, whose
+           FileName and WorkingPath match the Redacted File Name
+           We are currently processing.
+           
+           Below is an example of taking that copy from the File
+           Location. 
+        -->
+        <closure xmlns="http://nationalarchives.gov.uk/dri/closure"
+                 resourceType="File">
+          <uuid>6779ff71-46ab-486a-a47b-1f8d22de0402</uuid>
+          <documentClosureStatus>CLOSED</documentClosureStatus>
+          <closureType>F</closureType>
+          <closureCode>61</closureCode>
+          <closurePeriod>61</closurePeriod>
+          <openingDate>2053-10-27T23:00:00Z</openingDate>
+          <startDate>1992-10-26T23:00:00Z</startDate>
+          <exemptionCode>27(1)</exemptionCode>
+          <exemptionAsserted>2021-05-31T00:00:00</exemptionAsserted>
+          <titleClosureStatus>OPEN</titleClosureStatus>
+        </closure>
+      </tna:metadata>
   </Metadata>
-    
+
+  <!--
+    Copy ALL original elements AFTER the original Metadata
+    element from the original DeliverableUnit.
+  -->
+  <AccessReviewEvent /> <!-- Takes a Copy, If Present -->
+  <DeliverableUnitComponent /> <!-- Takes a Copy, If Present -->
+  <BaseVersion /> <!-- Takes a Copy, If Present -->
+  <CurrentVersion /> <!-- Takes a Copy, If Present -->
+  <Identifier /> <!-- Takes a Copy, If Present -->
+  <Classification /> <!-- Takes a Copy, If Present -->
+
 </DeliverableUnit>
 ```
 
