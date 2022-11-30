@@ -2,6 +2,17 @@
 
 ## Document Status: WORK IN PROGRESS
 
+## High Level View
+
+* This XSLT enriches / adds to XIP documents
+* Adds extra "Deliverable Unit" items to a XIP document
+* New "Deliverable Unit" are derived / created from
+    * "Redacted File" items within "Deliverable Units"
+    * The original content of the Deliverable Unit which contained the Redacted File
+* Amount of Deliverable Unit's Added are 1:1 to the Redacted Files found
+
+## Additional Comment found in XSLT file
+
 This stylesheet is based completely on template matching and is designed to separate out those
 SIPs that contain new style RDF/XML metdata from those that contain old style XML metadata.
 The old style metadata will only appear in Home Guard records and possibly Leveson Inquiry records.
@@ -18,9 +29,7 @@ xip-to-bia-v4-templates.xslt or functions in xip-to-bia-v4-functions.xslt
 | Result Document | XIP Document       |
 | Parameters      | No Parameters      |
 
-## More detailed logic
-
-### Adds DeliverableUnit entries
+# Medium Level View
 
 The XSLT looks for the presence of `hasRedactedFile` elements
 within a `DeliverableUnit` element.
@@ -29,12 +38,26 @@ For every `hasRedactedFile` element found, the XSLT will produce
 an additional `DeliverableUnit` element, before copying the original
 `DeliverableUnit`.
 
-So if a `DeliverableUnit` possesses 2 `hasRedactedFile` elements,
-then a total of 3 `DeliverableUnit` elements will be produced in
-the result XML document for that original `DeliverableUnit` element.
+* If a `DeliverableUnit` possesses 2 `hasRedactedFile` elements, then
+* A total of 3 `DeliverableUnit` elements will be produced
+* First 2 `DeliverableUnit` elements based on the Redacted Files AND original DeliverableUnit content
+* The last being the original `DeliverableUnit` element / content itself.
 
 The XSLT looks for the presence of `hasRedactedFile` elements
 within `DeliverableUnit` at the path:
+
+```
+/XIP/DeliverableUnits/DeliverableUnit/Metadata/
+metadata/RDF/BornDigitalRecord/digitalFile/
+DigitalFile/hasRedactedFile
+```
+
+A total of 3 `DeliverableUnit` Elements would be produced from the
+following XML Fragment,
+
+* The 1st based on "PATH/TO/FILE_Y.pdf"
+* The 2nd based on "PATH/TO/FILE_Z.pdf"
+* The 3rd a straight copy of the original `DeliverableUnit`
 
 ```XML
  <XIP>
@@ -43,13 +66,33 @@ within `DeliverableUnit` at the path:
        <Metadata>
          <metadata>
            <RDF>
-             <BornDigitalRecord>
-               <digitalFile>
-                 <DigitalFile>
-                   <hasRedactedFile>
+             <tna:BornDigitalRecord>
+               <tna:digitalFile>
+                 <tna:DigitalFile>
+                   <dcterms:modified rdf:datatype="xs:dateTime">1992-10-26T23:00:00</dcterms:modified>
+                   <tna:filePathAndName rdf:datatype="xs:string">PATH/TO/FILE_X.doc</tna:filePathAndName>
+                   <tna:hasRedactedFile rdf:datatype="xs:string">PATH/TO/FILE_Y.pdf</tna:hasRedactedFile>
+                   <tna:hasRedactedFile rdf:datatype="xs:string">PATH/TO/FILE_Z.pdf</tna:hasRedactedFile>
+                 </tna:DigitalFile>
+               </tna:digitalFile>
+             </tna:BornDigitalRecord>
+           </RDF>
+         </metadata>
+       </Metadata>
+     </DeliverableUnit>
+   </DeliverableUnits>
+</XIP>
 ```
 
-#### NEW DeliverableUnit Elements Added Logic
+## Detailed Logic for New DeliverableUnit
+
+The following XML fragment details the Logic in the XSLT
+for Producing and adding the new `DeliverableUnit` Elements
+to the XIP document.
+
+As explained earlier, each new `DeliverableUnit` Element is
+produced based on a `RedactedFileName` held within a
+`DeliverableUnit` element. 
 
 ```XML
 <DeliverableUnit
@@ -188,7 +231,6 @@ within `DeliverableUnit` at the path:
 
 </DeliverableUnit>
 ```
-
 
 ### Updating xip:Manifestation/xip:DeliverableUnitRef
 
