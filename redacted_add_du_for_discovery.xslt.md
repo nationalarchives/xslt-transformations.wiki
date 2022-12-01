@@ -1,6 +1,9 @@
 # redacted_add_du_for_discovery.xslt
 
-## Document Status: WORK IN PROGRESS
+This document covers the `redacted_add_du_for_discovery.xslt`, how it works
+from a high level as well as more detailed information.
+
+This is a DRAFT document and is subject to further updates.
 
 ## High Level View
 
@@ -10,15 +13,6 @@
     * "Redacted File" items within "Deliverable Units"
     * The original content of the Deliverable Unit which contained the Redacted File
 * Amount of Deliverable Unit's Added are 1:1 to the Redacted Files found
-
-## Additional Comment found in XSLT file
-
-This stylesheet is based completely on template matching and is designed to separate out those
-SIPs that contain new style RDF/XML metdata from those that contain old style XML metadata.
-The old style metadata will only appear in Home Guard records and possibly Leveson Inquiry records.
-The separation occurs in the DeliverableUnit match template and if old style metadata is detected
-processing is passed off to xip-to-bia-v4-b.xslt. Otherwise named templates in
-xip-to-bia-v4-templates.xslt or functions in xip-to-bia-v4-functions.xslt
 
 ## Transform Info
 
@@ -232,6 +226,46 @@ produced based on a `RedactedFileName` held within a
 </DeliverableUnit>
 ```
 
-### Updating xip:Manifestation/xip:DeliverableUnitRef
+## Updating xip:Manifestation/xip:DeliverableUnitRef
 
+When `Manifestation`/`TypeRef` Elements have a value of `100`,
+their Neighbour Element `DeliverableUnitRef` is Changed.
 
+The new value of `DeliverableUnitRef` in this case is based
+on the following Logic:
+
+* Take the ManifestationRelRef and subtract 1
+* Append to Previous Value, separated by an underscore
+
+The example below shows an Updated `Manifestation` fragment,
+where the suffix "_2" hasbeen appended to `DeliverableUnitRef`
+
+```XML
+<XIP>
+  <!-- ... XIP Data ... -->
+  <DeliverableUnits>
+    <Manifestation status="same">
+      <!-- DeliverableUnitRef: Previous Value WAS "987bf7ed-69e0-4058-ac59-b307ac3bb838" -->
+      <DeliverableUnitRef>987bf7ed-69e0-4058-ac59-b307ac3bb838_2</DeliverableUnitRef>
+      <ManifestationRef>122a2d8c-d887-4f05-9589-c03442a001ff</ManifestationRef>
+      <ManifestationRelRef>3</ManifestationRelRef> <!-- Using this value, subtract 1 -->
+      <Originality>true</Originality>
+      <Active>true</Active>
+      <!-- TypeRef Value is 100, so we UPDATE DeliverableUnitRef Above -->
+      <TypeRef>100</TypeRef>
+    </Manifestation>
+  </DeliverableUnits>
+  <!-- ... XIP Data ... -->
+</XIP>
+```
+
+## Additional Comment found in XSLT file
+
+This following comment was found in the XSLT file:
+
+This stylesheet is based completely on template matching and is designed to separate out those
+SIPs that contain new style RDF/XML metdata from those that contain old style XML metadata.
+The old style metadata will only appear in Home Guard records and possibly Leveson Inquiry records.
+The separation occurs in the DeliverableUnit match template and if old style metadata is detected
+processing is passed off to xip-to-bia-v4-b.xslt. Otherwise named templates in
+xip-to-bia-v4-templates.xslt or functions in xip-to-bia-v4-functions.xslt
