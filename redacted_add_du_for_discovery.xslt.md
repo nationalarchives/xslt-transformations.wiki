@@ -13,6 +13,7 @@ This is a DRAFT document and is subject to further updates.
     * "Redacted File" items within "Deliverable Units"
     * The original content of the Deliverable Unit which contained the Redacted File
 * Amount of Deliverable Unit's Added are 1:1 to the Redacted Files found
+* The Manifestation's DeliverableUnitRef is updated if it's TypeRef value is 100.
 
 ## Transform Info
 
@@ -238,7 +239,7 @@ on the following Logic:
 * Append to Previous Value, separated by an underscore
 
 The example below shows an Updated `Manifestation` fragment,
-where the suffix "_2" hasbeen appended to `DeliverableUnitRef`
+where the suffix "_2" has been appended to `DeliverableUnitRef`
 
 ```XML
 <XIP>
