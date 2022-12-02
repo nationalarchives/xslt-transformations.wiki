@@ -33,3 +33,28 @@ This XSLT includes 5 other XSLTs, directly or transitively
 | Result Document | BIA Document                   |
 | Parameters      | 3 Required Parameters          |
 
+## Mappings
+
+The XSLT will produce a BIA Document (root node `BIA`).
+
+* `DeliverableUnit` elements map to `InformationAsset` elements and optionally also produce `AccessRegulation` elements.
+* `Manifestation` elements map to `Replica` elements, providing there are digital files.
+
+| From (XIP)      | Maps To (BIA)    |
+|-----------------|------------------|
+| DeliverableUnit | InformationAsset |
+| DeliverableUnit | AccessRegulation |
+| Manifestation   | Replica          |
+
+
+## Result XML
+
+```XML
+<BIA xmlns:fcd="http://xip-bia/functions/coverage-date"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <InformationAsset>
+      <IAID>883dc485-4e20-46e0-b79a-57779e7957e0</IAID>
+      <SourceLevelId>6</SourceLevelId>
+   </InformationAsset>
+</BIA>
+```
