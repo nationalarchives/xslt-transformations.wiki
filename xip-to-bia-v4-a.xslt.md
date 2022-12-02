@@ -8,6 +8,7 @@ This is a document is currently a **WORK IN PROGRESS**.
 ## High Level View
 
 * This XSLT converts XIP documents into BIA documents
+* The BIA Format is a custom TNA XML format, defined by TNA / Discovery. 
 
 ## Medium Level View
 
