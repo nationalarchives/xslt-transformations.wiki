@@ -46,7 +46,7 @@ The XSLT will produce a BIA Document (root node `BIA`).
 | DeliverableUnit | AccessRegulation |
 | Manifestation   | Replica          |
 
-## InformationAsset within BIA
+## InformationAsset and how it is built
 
 An `InformationAsset` element is created largely from a `DeliverableUnit`.
 
@@ -73,15 +73,77 @@ on how to build it differs, depending on the presence of elements.
 </XIP>
 ```
 
+## InformationAsset, when built by xip-to-bia-v4-a.xslt
 
-## Result XML
+### IAID Element (via xip-to-bia-v4-a.xslt)
+
+The `IAID` element's value is taken from the `tna:iaid` RDF/XML field 
+in the field within the Cataloguing Metadata, providing it is there,
+at the XPath Location:
+
+```XPath
+DeliverableUnit/Metadata/tna:metadata//tna:Cataloguing/tna:iaid
+```
+
+However, if there is no value there, then the `IAID` Element's value
+is derived from the `DeliverableUnitRef` element of the `DeliverableUnit`
+we are currently processing.
+
+_NOTE: Code which produces this found in xip-to-bia-v4-a.xslt_
+
+### SourceLevelId Element  (via xip-to-bia-v4-a.xslt)
+
+The `SourceLevelId` element's value will be either 3, 6, 7 or empty.
+
+Within the Metadata / `tna:Cataloguing` element, the XSLT looks for the
+presence of an RDF/XML element, one of `tna:itemIdentifier`, 
+`tna:pieceIdentifier` or `tna:seriesIdentifier`.
+
+If it finds none of these elements present, then it produce an
+empty `<SourceLevelId />` element.  
+
+| Mapping Condition              | SourceLevelId |
+|--------------------------------|---------------|
+| if tna:itemIdentifier exists   | 7             |
+| if tna:pieceIdentifier exists  | 6             |
+| if tna:seriesIdentifier exists | 3             |
+| Fallback / Defaults to         | empty value   |
+
+## Sample XML
 
 ```XML
-<BIA xmlns:fcd="http://xip-bia/functions/coverage-date"
-     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
-   <InformationAsset>
-      <IAID>883dc485-4e20-46e0-b79a-57779e7957e0</IAID>
-      <SourceLevelId>6</SourceLevelId>
-   </InformationAsset>
-</BIA>
+<InformationAsset>
+  <IAID>883dc485-4e20-46e0-b79a-57779e7957e0</IAID>
+  <SourceLevelId>6</SourceLevelId>
+
+  <ParentIAID>71937a58-8f72-47f4-a6e2-35b7b31c0b8c</ParentIAID>
+  <Reference>FCO 37/TQM/Z</Reference>
+  <CatalogueId>0</CatalogueId>
+  <LegalStatus>Public Record(s)</LegalStatus>
+  <Title>FS</Title>
+  <CoveringDates>2021 Dec 15</CoveringDates>
+  <PhysicalDescriptionExtent>1</PhysicalDescriptionExtent>
+  <PhysicalDescriptionForm>digital record</PhysicalDescriptionForm>
+  <HeldBy>
+    <HeldBy>
+      <Corporate_Body_Name_Text>The National Archives, Kew</Corporate_Body_Name_Text>
+    </HeldBy>
+  </HeldBy>
+  <ClosureType>A</ClosureType>
+  <ClosureCode>0</ClosureCode>
+  <RecordOpeningDate>20221205</RecordOpeningDate>
+  <ClosureStatus>O</ClosureStatus>
+  <ScopeContent>
+    <Description/>
+  </ScopeContent>
+  <Arrangement>This born digital record was arranged under the following file structure: </Arrangement>
+  <BatchId>FCO37Y21HB002</BatchId>
+  <CoveringFromDate>20211215</CoveringFromDate>
+  <CoveringToDate>20211215</CoveringToDate>
+  <LiveFlag>0</LiveFlag>
+  <Digitized>true</Digitized>
+</InformationAsset>
 ```
+
+## InformationAsset, when built by xip-to-bia-v4-b.xslt
+
