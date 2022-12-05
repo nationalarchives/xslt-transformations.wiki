@@ -78,15 +78,15 @@ on how to build it differs, depending on the presence of elements.
 ### IAID Element (via xip-to-bia-v4-a.xslt)
 
 The `IAID` element's value is taken from the `tna:iaid` RDF/XML field 
-in the field within the Cataloguing Metadata, providing it is there,
+located within the Cataloguing Metadata (providing it is there)
 at the XPath Location:
 
 ```XPath
 DeliverableUnit/Metadata/tna:metadata//tna:Cataloguing/tna:iaid
 ```
 
-However, if there is no value there, then the `IAID` Element's value
-is derived from the `DeliverableUnitRef` element of the `DeliverableUnit`
+Otherwise, if there is nothing there, then the `IAID` Element's value
+is taken directly from the `DeliverableUnitRef` element of the `DeliverableUnit`
 we are currently processing.
 
 _NOTE: Code which produces this found in xip-to-bia-v4-a.xslt_
