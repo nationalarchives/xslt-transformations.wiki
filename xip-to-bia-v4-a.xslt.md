@@ -157,6 +157,9 @@ ParentIAID =
 
     <!-- The DeliverableUnit we are Processing -->
     <DeliverableUnit status="same">
+
+      <DeliverableUnitRef>36cbed1c-2cdd-46d7-ba55-44dbf6667262</DeliverableUnitRef>
+        
       <!-- Go to OTHER DeliverableUnit via it's DeliverableUnitRef -->
       <ParentRef>71937a58-8f72-47f4-a6e2-35b7b31c0b8c</ParentRef>
     </DeliverableUnit>
@@ -187,8 +190,12 @@ ParentIAID =
 
 ```XML
 <InformationAsset>
-  <IAID>71937a58-8f72-47f4-a6e2-35b7b31c0b8c</IAID>
+  <IAID>36cbed1c-2cdd-46d7-ba55-44dbf6667262</IAID>
   <ParentIAID>d231742b-2a10-49ce-b0ae-f4c78940b5c5</ParentIAID>
+  <!--
+    If the RDF/XML Metadata tna:iaid did not exist THEN
+    ParentIAID would have been: 71937a58-8f72-47f4-a6e2-35b7b31c0b8c 
+  -->
 </InformationAsset>
 ```
 
