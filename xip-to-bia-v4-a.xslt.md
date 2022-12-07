@@ -229,17 +229,17 @@ The XSLT then maps the value of this `@resource` attribute to
 the `LegalStatus` Element based on the mapping
 table below (Case Insensitive).
 
-| XIP Source Value       | Maps To LegalStatus      |
-|------------------------|--------------------------|
-| welsh_public_record(s) | Welsh Public Record(s)   |
-| welsh_public_records   | Welsh Public Records     |
-| welsh_public_record    | Welsh Public Record      | 
-| not_public_record(s)   | Not Public Record(s)     |
-| not_public_record      | Not Public Record        |
-| public_record(s)       | Public Record(s)         |
-| public_records         | Public Records           | 
-| public_record          | Public Record            | 
-| publicrecord           | Public Record            |
+| tna:legalStatus/@resource contains | Maps To <LegalStatus/>  |
+|------------------------------------|-------------------------|
+| welsh_public_record(s)             | Welsh Public Record(s)  |
+| welsh_public_records               | Welsh Public Records    |
+| welsh_public_record                | Welsh Public Record     | 
+| not_public_record(s)               | Not Public Record(s)    |
+| not_public_record                  | Not Public Record       |
+| public_record(s)                   | Public Record(s)        |
+| public_records                     | Public Records          | 
+| public_record                      | Public Record           | 
+| publicrecord                       | Public Record           |
 
 The following source XIP XML snippet would produce 
 a `<LegalStatus>Public Record(s)</LegalStatus>` element in the
@@ -261,8 +261,9 @@ BIA `InformationAsset`.
 </Metadata>
 ```
 
-Finally, the XSLT will halt execution if it does not find any source XML data
-present, or if there is no a corresponding mapping for the source value.
+Finally, the XSLT will halt execution if it does not find any
+`tna:legalStatus` element present, or if there is no a corresponding
+mapping for the `@resource` attribute.
 
 ## Sample XML
 
