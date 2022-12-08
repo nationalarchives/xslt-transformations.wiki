@@ -229,17 +229,17 @@ The XSLT then maps the value of this `@resource` attribute to
 the `LegalStatus` Element based on the mapping
 table below (Case Insensitive).
 
-| tna:legalStatus/@resource contains | Maps To <LegalStatus/>  |
-|------------------------------------|-------------------------|
-| welsh_public_record(s)             | Welsh Public Record(s)  |
-| welsh_public_records               | Welsh Public Records    |
-| welsh_public_record                | Welsh Public Record     | 
-| not_public_record(s)               | Not Public Record(s)    |
-| not_public_record                  | Not Public Record       |
-| public_record(s)                   | Public Record(s)        |
-| public_records                     | Public Records          | 
-| public_record                      | Public Record           | 
-| publicrecord                       | Public Record           |
+| tna:legalStatus/@resource contains | Maps To LegalStatus    |
+|------------------------------------|------------------------|
+| welsh_public_record(s)             | Welsh Public Record(s) |
+| welsh_public_records               | Welsh Public Records   |
+| welsh_public_record                | Welsh Public Record    | 
+| not_public_record(s)               | Not Public Record(s)   |
+| not_public_record                  | Not Public Record      |
+| public_record(s)                   | Public Record(s)       |
+| public_records                     | Public Records         | 
+| public_record                      | Public Record          | 
+| publicrecord                       | Public Record          |
 
 The following source XIP XML snippet would produce 
 a `<LegalStatus>Public Record(s)</LegalStatus>` element in the
@@ -264,6 +264,22 @@ BIA `InformationAsset`.
 Finally, the XSLT will halt execution if it does not find any
 `tna:legalStatus` element present, or if there is no a corresponding
 mapping for the `@resource` attribute.
+
+### Title Element (via xip-to-bia-v4-a.xslt)
+
+This is sourced from either `c:titleAlternate`, `tna:curatedTitle`
+or `dc:title` elements in the XIP document.
+
+| XPath Source Location                                                   | Preference |
+|-------------------------------------------------------------------------|------------|
+| DeliverableUnit/Metadata/tna:metadata/c:closure/c:titleAlternate        | 1          |
+| DeliverableUnit/Metadata/tna:metadata//tna:Cataloguing/tna:curatedTitle | 2          |
+| DeliverableUnit/Metadata/tna:metadata//tna:Cataloguing/dc:title         | 3          |
+
+It is important to mention, that if the `dc:title` element is not
+present, then no `Title` element will be created at all - even
+if a `c:titleAlternate` or `tna:curatedTitle` element also exists within
+the Deliverable Unit.
 
 ## Sample XML
 
