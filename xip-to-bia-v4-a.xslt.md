@@ -216,6 +216,16 @@ document becomes `<Reference>FCO 37/TQM/Z</Reference>` in the BIA document.
 
 This is always hard-coded to "0"
 
+### Language Element (via xip-to-bia-v4-a.xslt)
+
+The `Language` element is directly sourced from the XPath location
+
+```XPath
+DeliverableUnit/Metadata/tna:metadata//tna:Cataloguing/dc:language
+```
+
+The Output Element will only be produced if the Source Element also exists. 
+
 ### LegalStatus Element (via xip-to-bia-v4-a.xslt)
 
 The XSLT looks for the presence of a `@resource` attribute on a
@@ -245,6 +255,8 @@ The following source XIP XML snippet would produce
 a `<LegalStatus>Public Record(s)</LegalStatus>` element in the
 BIA `InformationAsset`.
 
+
+
 ```XML
 <Metadata schemaURI="http://nationalarchives.gov.uk/metadata/tna#">
   <tna:metadata xmlns:tna="http://nationalarchives.gov.uk/metadata/tna#">
@@ -265,6 +277,26 @@ Finally, the XSLT will halt execution if it does not find any
 `tna:legalStatus` element present, or if there is no a corresponding
 mapping for the `@resource` attribute.
 
+### FormerReferenceDep (via xip-to-bia-v4-a.xslt)
+
+The `FormerReferenceDep` element is directly sourced from the XPath location
+
+```XPath
+DeliverableUnit/Metadata/tna:metadata//tna:Cataloguing/tna:formerReferenceDepartment
+```
+
+The Output Element will only be produced if the Source Element also exists.
+
+### FormerReferencePro (via xip-to-bia-v4-a.xslt)
+
+The `FormerReferencePro` element is directly sourced from the XPath location
+
+```XPath
+DeliverableUnit/Metadata/tna:metadata//tna:Cataloguing/tna:formerReferenceTNA
+```
+
+The Output Element will only be produced if the Source Element also exists.
+
 ### Title Element (via xip-to-bia-v4-a.xslt)
 
 This is sourced from either `c:titleAlternate`, `tna:curatedTitle`
@@ -280,6 +312,18 @@ It is important to mention, that if the `dc:title` element is not
 present, then no `Title` element will be created at all - even
 if a `c:titleAlternate` or `tna:curatedTitle` element also exists within
 the Deliverable Unit.
+
+### MapDesignation Element (via xip-to-bia-v4-a.xslt)
+
+This will never be produced by the XSLT.
+
+### CreatorName Element (via xip-to-bia-v4-a.xslt)
+
+This will never be produced by the XSLT.
+
+### CoveringDates Element (via xip-to-bia-v4-a.xslt)
+
+
 
 ## Sample XML
 
