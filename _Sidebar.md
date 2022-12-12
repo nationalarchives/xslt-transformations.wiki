@@ -1,5 +1,6 @@
-* Side Bar Link 1
-  * Side Bar Link 2
-  * Side Bar Link 3
-    * Side Bar Link 4
-* Side Bar Link 5
+* [redacted_add_du_for_discovery.xslt](redacted_add_du_for_discovery.xslt.md)
+* [xip-to-bia-v4-a.xslt](xip-to-bia-v4-a.xslt.md)
+  * [InformationAsset](InformationAsset.md)
+    * XSLT Code Branch 1 [Created by xip-to-bia-v4-a.xslt](xip-to-bia-v4-a.xslt.md)
+    * XSLT Code Branch 2 [Created by xip-to-bia-v4-b.xslt](xip-to-bia-v4-b.xslt.md)
+* [Custom DataTypes](Custom-Datatypes.md)
