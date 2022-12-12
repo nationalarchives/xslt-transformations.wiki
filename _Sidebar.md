@@ -1,6 +1,6 @@
 * [redacted_add_du_for_discovery.xslt](redacted_add_du_for_discovery.xslt)
 * [xip-to-bia-v4-a.xslt](xip-to-bia-v4-a.xslt)
   * [InformationAsset](InformationAsset)
-    * XSLT Code Branch 1 [Created by xip-to-bia-v4-a.xslt](xip-to-bia-v4-a.xslt)
-    * XSLT Code Branch 2 [Created by xip-to-bia-v4-b.xslt](xip-to-bia-v4-b.xslt)
+    * [Via xip-to-bia-v4-a.xslt (Branch A)](InformationAsset-via-A)
+    * [Via xip-to-bia-v4-b.xslt (Branch B)](InformationAsset-via-B)
 * [Custom DataTypes](Custom-Datatypes)
