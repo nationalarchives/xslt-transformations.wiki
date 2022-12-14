@@ -11,7 +11,8 @@ the `HeldBy` Element will not be produced in the result BIA document.
 
 Interestingly, the `HeldBy` Element produced by the XSLT,
 has a child `HeldBy` Element and a `Corporate_Body_Name_Text`
-element within that, see following example result XML:
+element within that, the following example XML snippet shows
+some sample output:
 
 ## Result XML
 
