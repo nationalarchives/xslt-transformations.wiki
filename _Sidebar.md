@@ -12,13 +12,16 @@
       * [FormerReferenceDep Element](InformationAsset_FormerReferenceDep_Branch_A)
       * [FormerReferencePro Element](InformationAsset_FormerReferencePro_Branch_A)
       * [Title Element](InformationAsset_Title_Branch_A)
-      * [MapDesignation Element](InformationAsset_MapDesignation_Branch_A) (*not produce*d)
-      * [CreatorName Element](InformationAsset_CreatorName_Branch_A) (_not produced_)
+      * [MapDesignation Element](InformationAsset_MapDesignation_Branch_A) (_N/P_)
+      * [CreatorName Element](InformationAsset_CreatorName_Branch_A) (_N/P_)
       * [CoveringDates Element](InformationAsset_CoveringDates_Branch_A)
       * [PhysicalDescriptionExtent Element](InformationAsset_PhysicalDescriptionExtent_Branch_A)
       * [PhysicalDescriptionForm Element](InformationAsset_PhysicalDescriptionForm_Branch_A)
-      * [Dimensions Element](InformationAsset_Dimensions_Branch_A) (_not produced_)
-      * [MapScaleNumber Element](InformationAsset_MapScaleNumber_Branch_A) (_not produced_)
-      * [PhysicalCondition Element](InformationAsset_PhysicalCondition_Branch_A) (_not produced_)
+      * [Dimensions Element](InformationAsset_Dimensions_Branch_A) (_N/P_)
+      * [MapScaleNumber Element](InformationAsset_MapScaleNumber_Branch_A) (_N/P_)
+      * [PhysicalCondition Element](InformationAsset_PhysicalCondition_Branch_A)
     * [Built by xip-to-bia-v4-b.xslt (Branch B)](InformationAsset-via-B)
 * [Custom DataTypes](Custom-Datatypes)
+
+
+**N/P = Not Produced**
