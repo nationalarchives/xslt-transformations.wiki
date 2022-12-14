@@ -20,6 +20,7 @@
       * [Dimensions Element](InformationAsset_Dimensions_Branch_A) (_N/P_)
       * [MapScaleNumber Element](InformationAsset_MapScaleNumber_Branch_A) (_N/P_)
       * [PhysicalCondition Element](InformationAsset_PhysicalCondition_Branch_A)
+      * [HeldBy Element](InformationAsset_HeldBy_Branch_A)
     * [Built by xip-to-bia-v4-b.xslt (Branch B)](InformationAsset-via-B)
 * [Custom DataTypes](Custom-Datatypes)
 
