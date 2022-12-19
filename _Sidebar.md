@@ -21,6 +21,9 @@
       * [MapScaleNumber Element](InformationAsset_MapScaleNumber_Branch_A) (_N/P_)
       * [PhysicalCondition Element](InformationAsset_PhysicalCondition_Branch_A)
       * [HeldBy Element](InformationAsset_HeldBy_Branch_A)
+      * [ClosureType Element](InformationAsset_ClosureType_Branch_A)
+      * [ClosureCode Element](InformationAsset_ClosureCode_Branch_A)
+      * [RecordOpeningDate Element](InformationAsset_RecordOpeningDate_Branch_A)
     * [Built by xip-to-bia-v4-b.xslt (Branch B)](InformationAsset-via-B)
 * [Custom DataTypes](Custom-Datatypes)
 
