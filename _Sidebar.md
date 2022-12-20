@@ -24,6 +24,7 @@
       * [ClosureType Element](InformationAsset_ClosureType_Branch_A)
       * [ClosureCode Element](InformationAsset_ClosureCode_Branch_A)
       * [RecordOpeningDate Element](InformationAsset_RecordOpeningDate_Branch_A)
+      * [ClosureStatus Element](InformationAsset_ClosureStatus_Branch_A)
     * [Built by xip-to-bia-v4-b.xslt (Branch B)](InformationAsset-via-B)
 * [Custom DataTypes](Custom-Datatypes)
 
