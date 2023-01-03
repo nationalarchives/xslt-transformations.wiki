@@ -1,22 +1,91 @@
 ## ScopeContent Element (via xip-to-bia-v4-a.xslt)
 
-| Condition                                                                                                                   | Preference | For further details, Goto Section             |
-|-----------------------------------------------------------------------------------------------------------------------------|------------|-----------------------------------------------|
-| DeliverableUnit/Metadata/tna:metadata/rdf:RDF/tna:DigitalFolder/tna:transcription/tnatrans:Transcription **Element Exists** | 1          | [Transcription Element Exists](#c1)           |
-| DeliverableUnit/Metadata/tna:metadata/c:closure/c:descriptionClosureStatus = `"CLOSED"`                                     | 2          | [Description Closure Status is CLOSED](#c2)   |
-| DeliverableUnit/Metadata/tna:metadata//tna:Cataloguing/tna:itemDescription **Element Exists**                               | 3          | [Item Description Element Exists](#c3)        |
-| DeliverableUnit/Metadata/tna:metadata//tna:Cataloguing/tna:session **Element Exists**                                       | 4          | [tna:session Element Exists](#c4)             |
-| DeliverableUnit/Metadata/tna:metadata//tna:Cataloguing/dc:description **Element Exists**                                    | 5          | [dc:Description Element Exists](#c5)          |
-| DeliverableUnit/Metadata/tna:metadata//tna:Cataloguing/dc:title[@xml:lang='English'] **Element Exists**                     | 6          | [An **English** dc:title Element Exists](#c6) |
+The XSLT will always produce a `ScopeContent` element
+and a child `Description` element within that.
 
-## <a name="c1"></a>Transcription Element Exists
+This page documents the logic of what value is
+inserted into this child `Description` element of `ScopeContent`.
 
-## <a name="c2"></a>Description Closure Status is CLOSED
+It is important to note that the XSLT, in some cases produces
+text content which is Semi-Structured / **escaped** XML content
+within the Description element, see the following hypothetical example:
 
-## <a name="c3"></a>Item Description Element Exists
+```XML
+<ScopeContent>
+  <Description>
+      A sample description 
+      &lt;lb/&gt; Department: Office1
+      &lt;lb/&gt; Category: Boxes
+      &lt;scopecontent&gt;
+        &lt;language name=&quot;English&quot;&gt;
+          &lt;filename&gt; file.txt &lt;/filename&gt;
+        &lt;/language&gt;
+      &lt;/scopecontent&gt;
+  </Description>
+</ScopeContent>
+```
 
-## <a name="c4"></a>tna:session Element Exists
+| Condition                                                                                                                   | Preference | For further details, Goto Section                |
+|-----------------------------------------------------------------------------------------------------------------------------|------------|--------------------------------------------------|
+| DeliverableUnit/Metadata/tna:metadata/rdf:RDF/tna:DigitalFolder/tna:transcription/tnatrans:Transcription **Element Exists** | 1          | [1. Transcription Element Exists](#c1)           |
+| DeliverableUnit/Metadata/tna:metadata/c:closure/c:descriptionClosureStatus = `"CLOSED"`                                     | 2          | [2. Description Closure Status is CLOSED](#c2)   |
+| DeliverableUnit/Metadata/tna:metadata//tna:Cataloguing/tna:itemDescription **Element Exists**                               | 3          | [3. Item Description Element Exists](#c3)        |
+| DeliverableUnit/Metadata/tna:metadata//tna:Cataloguing/tna:session **Element Exists**                                       | 4          | [4. tna:session Element Exists](#c4)             |
+| DeliverableUnit/Metadata/tna:metadata//tna:Cataloguing/dc:description **Element Exists**                                    | 5          | [5. dc:description Element Exists](#c5)          |
+| DeliverableUnit/Metadata/tna:metadata//tna:Cataloguing/dc:title[@xml:lang='English'] **Element Exists**                     | 6          | [6. An **English** dc:title Element Exists](#c6) |
 
-## <a name="c5"></a>dc:Description Element Exists
+## <a name="c1"></a>1. Transcription Element Exists
 
-## <a name="c6"></a>An **English** dc:title Element Exists
+## <a name="c2"></a>2. Description Closure Status is CLOSED
+
+The value of `ScopeContent` is directly sourced from the XPath:
+
+```XPath
+DeliverableUnit/Metadata/tna:metadata/c:closure/c:descriptionAlternate
+```
+
+If the `c:descriptionAlternate` element does not exist, the XSLT
+will give a value of:
+
+`"Alternate Description for item missing! Item: "`
+followed by all the Text values contained within the `tna:metadata` element.
+
+## <a name="c3"></a>3. Item Description Element Exists
+
+## <a name="c4"></a>4. tna:session Element Exists
+
+## <a name="c5"></a>5. dc:description Element Exists
+
+If the `dc:description` element exists, the value will be
+taken:
+
+1. Directly from `$cataloguing/dc:description`
+2. Optionally Suffixed with info from [tna:internalGovernmentDepartment, if it exists](#c5a)
+3. Optionally Suffixed with info from [tna:category, if it exists](#c5b)
+4. Optionally Suffixed with ["Scope Content" escaped XML, mapping languages to file names](#c5c)
+
+### <a name="c5a"></a>5a. tna:internalGovernmentDepartment suffix
+
+If the element `$cataloguing/tna:internalGovernmentDepartment` exists,
+then the existing `ScopeContent` value is suffixed with
+
+```<lb/> Department: $internalGovernmentDepartment```
+
+Where `$internalGovernmentDepartment` is whatever value
+was contained within the `tna:internalGovernmentDepartment` element
+
+### <a name="c5b"></a>5b. tna:category suffix
+
+If the element `$cataloguing/tna:category` exists,
+then the existing `ScopeContent` value is suffixed with
+
+```<lb/> Category: $category```
+
+Where `$category` is whatever value
+was contained within the `tna:category` element
+
+### <a name="c5c"></a>5c. scopecontent escaped XML, mapping a specific language to filename
+
+Providing 
+
+## <a name="c6"></a>6. An **English** dc:title Element Exists
