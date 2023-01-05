@@ -86,6 +86,52 @@ was contained within the `tna:category` element
 
 ### <a name="c5c"></a>5c. scopecontent escaped XML, mapping a specific language to filename
 
-Providing 
+The XSLT can produce additional suffix text (**As Escaped XML**),
+providing there is at least 1 `dc:title` element **with
+an** `xml:lang="English"` attribute, which is contained in the
+the `DeliverableUnit` we are processing, e.g.
+
+```XML
+<DeliverableUnit>
+  <Metadata>
+    <tna:metadata>
+      <tna:Cataloguing>
+        <!-- The presence of the following element,
+             Triggers off this logic -->
+        <dc:title xml:lang="English">A-wonderful-adventure.txt</dc:title>
+          
+        <!-- Alternative  -->
+        <dc:title xml:lang="Welsh">Antur-Fendigedig.txt</dc:title>
+      </tna:Cataloguing>
+    </tna:metadata>
+  </Metadata>
+</DeliverableUnit>
+```
+
+The **Escaped XML**, will be appended to
+the `ScopeContent` / `Description` value, ultimately, it may look
+something like this (_XML **unescaped** for simplcity_):
+
+```XML
+A sample description
+<lb/> Department: Office1
+<lb/> Category: Boxes
+<scopecontent>
+  <language name="English">
+    <filename>A-wonderful-adventure.txt</filename>
+  </language>
+  <language name="Welsh">
+    <filename>Antur-Fendigedig.txt</filename>
+  </language>
+</scopecontent>
+```
+
+1. The XSLT currently on supports writing out `language`
+blocks for `"English"` and `"Welsh"`, but nothing further.
+2. The logic to produce this semi-structured markup is ONLY
+triggered providing there is at least ONE `dc:title` which is 
+defined as `"English"`, it will not be triggered off if this
+is not present, no matter how many other `dc:title` elements
+there may be.
 
 ## <a name="c6"></a>6. An **English** dc:title Element Exists
