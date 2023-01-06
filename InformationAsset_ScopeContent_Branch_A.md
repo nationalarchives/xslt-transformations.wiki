@@ -54,6 +54,46 @@ followed by all the Text values contained within the `tna:metadata` element.
 
 ## <a name="c4"></a>4. tna:session Element Exists
 
+The XSLT will produce the text value (Including **Escaped XML**):
+
+```XML
+<p>Session: $session<lb/>
+```
+
+Where `$session` is the value of the `tna:session` element.
+
+### tna:session_date and tna:hearing_date content
+
+The XSLT then **assumes that there will always** be
+either a `tna:session_date` element OR a
+`tna:hearing_date` element.
+
+In the scenario there is a `tna:session_date` element,
+within the `$cataloguing` section, the following is
+emitted (closing the `p` tag):
+
+```XML
+Session date: $session_date</p>
+```
+
+In the scenario there is a `tna:hearing_date` element,
+within the `$cataloguing` section, the following is
+emitted (closing the `p` tag, and adding extra content):
+
+```XML
+Hearing date: $hearing_date</p>
+<p>The transcript is held within the
+  <extref href="$webArchiveUrl">archived inquiry webpage</extref>
+</p>
+```
+
+* `$hearing_date` comes directly from the `tna:hearing_date` element.
+* `$webArchiveUrl` comes directly from the `tna:webArchiveUrl` element.
+
+### tna:witness_list_1
+
+Work In Progress (Quite Complex Logic) 
+
 ## <a name="c5"></a>5. dc:description Element Exists
 
 If the `dc:description` element exists, the value will be
@@ -62,7 +102,6 @@ taken:
 1. Directly from `$cataloguing/dc:description`
 2. Optionally Suffixed with info from [tna:internalGovernmentDepartment, if it exists](#c5a)
 3. Optionally Suffixed with info from [tna:category, if it exists](#c5b)
-4. Optionally Suffixed with ["Scope Content" escaped XML, mapping languages to file names](#c5c)
 
 ### <a name="c5a"></a>5a. tna:internalGovernmentDepartment suffix
 
@@ -84,9 +123,9 @@ then the existing `ScopeContent` value is suffixed with
 Where `$category` is whatever value
 was contained within the `tna:category` element
 
-### <a name="c5c"></a>5c. scopecontent escaped XML, mapping a specific language to filename
+## <a name="c6"></a>6. An **English** dc:title Element Exists
 
-The XSLT can produce additional suffix text (**As Escaped XML**),
+The XSLT creates (**Escaped XML**),
 providing there is at least 1 `dc:title` element **with
 an** `xml:lang="English"` attribute, which is contained in the
 the `DeliverableUnit` we are processing, e.g.
@@ -113,9 +152,6 @@ the `ScopeContent` / `Description` value, ultimately, it may look
 something like this (_XML **unescaped** for simplcity_):
 
 ```XML
-A sample description
-<lb/> Department: Office1
-<lb/> Category: Boxes
 <scopecontent>
   <language name="English">
     <filename>A-wonderful-adventure.txt</filename>
@@ -127,11 +163,9 @@ A sample description
 ```
 
 1. The XSLT currently on supports writing out `language`
-blocks for `"English"` and `"Welsh"`, but nothing further.
+   blocks for `"English"` and `"Welsh"`, but nothing further.
 2. The logic to produce this semi-structured markup is ONLY
-triggered providing there is at least ONE `dc:title` which is 
-defined as `"English"`, it will not be triggered off if this
-is not present, no matter how many other `dc:title` elements
-there may be.
-
-## <a name="c6"></a>6. An **English** dc:title Element Exists
+   triggered providing there is at least ONE `dc:title` which is
+   defined as `"English"`, it will not be triggered off if this
+   is not present, no matter how many other `dc:title` elements
+   there may be.
