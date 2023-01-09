@@ -92,7 +92,85 @@ Hearing date: $hearing_date</p>
 
 ### tna:witness_list_1
 
-Work In Progress (Quite Complex Logic) 
+Providing a `tna:witness_list_1` element exists within
+`tna:Cataloguing`, additional content will be produced
+where it searches for **numbered** `witness_list_N` elements and
+their according siblings, i.e. processing `tna:withness_list_1`,
+followed by `tna_witness_list_2` (if it exists), and so on, it
+will include `withness_list_N` items from 1 up to and including 5.
+
+The following XML elements are searched for (and processed).
+
+* **tna:witness_list\__N_**
+* **tna:subject_role\__N_**
+* **tna:case_id\__N_**
+* **case_name\__N_**
+* **tna:case_summary**_N 
+* **tna:case_summary\__N_\_judgment**
+* **tna:case_summary\__N_\_reasons_for_judgment**
+* **tna:hearing_start_date\__N_**
+* **tna:hearing_end_date\__N_**
+
+The following table shows a before and after
+snapshot source XIP content and how this results
+in a BIA ScopeContent Description.
+
+<table>
+   <tr>
+     <th>XIP</th>
+     <th>BIA</th>
+   </tr>
+   <tr>
+     <td>
+
+```XML
+<tna:Cataloguing>
+  <tna:session_date rdf:datatype="xs:string">2001-01-01</tna:session_date>
+  <tna:session>This is a test</tna:session>
+  <tna:witness_list_1>Name of Witness List</tna:witness_list_1>
+  <tna:subject_role_1>The Subject 1 Role</tna:subject_role_1>
+  <tna:case_id_1>X93JSKS</tna:case_id_1>
+  <tna:case_name_1>Dog in the park</tna:case_name_1>
+  <tna:case_summary_1>A dog walked in a park</tna:case_summary_1>
+  <tna:case_summary_1_judgment>The dog was guilty</tna:case_summary_1_judgment>
+  <tna:case_summary_1_reasons_for_judgment>The dog was seen in the park</tna:case_summary_1_reasons_for_judgment>
+  <tna:hearing_start_date_1>2001-01-01</tna:hearing_start_date_1>
+  <tna:hearing_end_date_1>2001-01-02</tna:hearing_end_date_1>
+</tna:Cataloguing>
+```
+</td>
+<td>
+
+```XML
+<ScopeContent>
+  <!-- XML within Description below
+       is UNESCAPED for brevity, but will be Escaped -->
+  <Description><p>Session: This is a test<lb/>
+    Session date: 2001 Jan 01</p>
+    
+    <p> Witness(es):<lb/>
+  
+      <p>CASE ID: X93JSKS<lb/>
+         Case name: Dog in the park<lb/>
+         Case summary: A dog walked in a park<lb/>
+  
+         The dog was guilty<lb/>
+         The dog was seen in the park<lb/>
+  
+         Hearing start date:  2001 Jan 01 <lb/>
+  
+         Hearing end date: 2001 Jan 02</p>
+       
+         Name of Witness List<lb/>
+         Subject/Role: The Subject 1 Role<lb/>
+    </p>
+  </Description>
+</ScopeContent>
+```
+</td>
+   </tr>
+</table>
+
 
 ## <a name="c5"></a>5. dc:description Element Exists
 
