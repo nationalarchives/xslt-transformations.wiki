@@ -115,13 +115,7 @@ The following table shows a before and after
 snapshot source XIP content and how this results
 in a BIA ScopeContent Description.
 
-<table>
-   <tr>
-     <th>XIP</th>
-     <th>BIA</th>
-   </tr>
-   <tr>
-     <td>
+#### Source XIP Content
 
 ```XML
 <tna:Cataloguing>
@@ -138,13 +132,17 @@ in a BIA ScopeContent Description.
   <tna:hearing_end_date_1>2001-01-02</tna:hearing_end_date_1>
 </tna:Cataloguing>
 ```
-</td>
-<td>
+
+#### Result BIA Content (UNESCAPED)
+
+The XML Markup inside `Description` below is Unescaped
+in this Documentation only, for the purposes of readability.
+
+The content of `Description` is actually one text string,
+where any XML content has been escaped.
 
 ```XML
 <ScopeContent>
-  <!-- XML within Description below
-       is UNESCAPED for brevity, but will be Escaped -->
   <Description><p>Session: This is a test<lb/>
     Session date: 2001 Jan 01</p>
     
@@ -167,10 +165,6 @@ in a BIA ScopeContent Description.
   </Description>
 </ScopeContent>
 ```
-</td>
-   </tr>
-</table>
-
 
 ## <a name="c5"></a>5. dc:description Element Exists
 
