@@ -36,6 +36,78 @@ within the Description element, see the following hypothetical example:
 
 ## <a name="c1"></a>1. Transcription Element Exists
 
+The following XML elements are searched for (and used).
+
+* **forenames**
+* **forenamesOther**
+* **surname**
+* **surnameOther**
+* **officialNumber**
+* **otherOfficialNumber**
+* **birthDateDay**
+* **birthDateMonth**
+* **birthDateYear**
+* **derivedBirthDateDay**
+* **derivedBirthDateMonth**
+* **derivedBirthDateYear**
+* **placeOfBirth**
+
+### Source XIP Example Snippet
+
+```XML
+<tna:DigitalFolder rdf:about="http://datagov.nationalarchives.gov.uk/66/FCO/37/TQM/Z">
+  <tna:transcription>
+    <Transcription xmlns="http://nationalarchives.gov.uk/dri/transcription">
+
+      <forenames>Alex</forenames>
+      <forenamesOther>Andrew</forenamesOther>
+
+      <surname>Smith</surname>
+      <surnameOther>Jones</surnameOther>
+
+      <officialNumber>123123123</officialNumber>
+      <otherOfficialNumber>999123555</otherOfficialNumber>
+
+
+      <birthDateDay>24</birthDateDay>
+      <birthDateMonth>8</birthDateMonth>
+      <birthDateYear>1981</birthDateYear>
+
+      <derivedBirthDateDay>29</derivedBirthDateDay>
+      <derivedBirthDateMonth>12</derivedBirthDateMonth>
+      <derivedBirthDateYear>1976</derivedBirthDateYear>
+
+      <placeOfBirth>Evesham</placeOfBirth>
+      
+    </Transcription>
+  </tna:transcription>
+</tna:DigitalFolder>
+```
+
+### Result BIA ScopeContent (**Unescaped** XML)
+
+```XML
+<ScopeContent>
+  <Description>
+    <scopecontent>
+      <p>Name: <persname><emph altrenderer="forenames">Alex</emph>
+      <emph altrenderer="surname">Smith</emph>
+      </persname> alias <persname altrenderer="alias">
+      <emph altrenderer="forenames">Andrew</emph>
+      <emph altrenderer="surname">Jones</emph></persname>.</p>
+      <p>Official Number: <num type="serviceNumber">123123123</num>.</p>
+      <p>Other Official Number: <num type="serviceNumber">999123555</num>.</p>
+      <p>Date of Birth: <date type="dateOfBirth">[29 12 1976]</date>.</p>
+      <p>Place of Birth: <geogname role="placeOfBirth">Evesham</geogname>.</p>
+      <p>An Example Description</p>
+    </scopecontent>
+  </Description>
+</ScopeContent>
+```
+
+
+
+
 ## <a name="c2"></a>2. Description Closure Status is CLOSED
 
 The value of `ScopeContent` is directly sourced from the XPath:
@@ -51,6 +123,9 @@ will give a value of:
 followed by all the Text values contained within the `tna:metadata` element.
 
 ## <a name="c3"></a>3. Item Description Element Exists
+
+The value is taken directly from `tna:itemDescription`
+within `tna:Cataloguing`, unaltered.
 
 ## <a name="c4"></a>4. tna:session Element Exists
 
@@ -99,7 +174,7 @@ their according siblings, i.e. processing `tna:withness_list_1`,
 followed by `tna_witness_list_2` (if it exists), and so on, it
 will include `withness_list_N` items from 1 up to and including 5.
 
-The following XML elements are searched for (and processed).
+The following XML elements are searched for (and used).
 
 * **tna:witness_list\__N_**
 * **tna:subject_role\__N_**
