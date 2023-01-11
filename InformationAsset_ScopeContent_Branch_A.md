@@ -36,7 +36,13 @@ within the Description element, see the following hypothetical example:
 
 ## <a name="c1"></a>1. Transcription Element Exists
 
-The following XML elements are searched for (and used).
+The XSLT looks for a `Transcription` element
+with the namespace `http://nationalarchives.gov.uk/dri/transcription`
+and then takes data from the following elements to build
+a `scopecontent` XML block, that is **ESCAPED**, so to appear
+as a single Text String within `ScopeContent` / `Description`.
+
+### Elements used
 
 * **forenames**
 * **forenamesOther**
@@ -44,13 +50,12 @@ The following XML elements are searched for (and used).
 * **surnameOther**
 * **officialNumber**
 * **otherOfficialNumber**
-* **birthDateDay**
-* **birthDateMonth**
-* **birthDateYear**
-* **derivedBirthDateDay**
-* **derivedBirthDateMonth**
-* **derivedBirthDateYear**
+* **derivedBirthDateDay** or **birthDateDay**  
+* **derivedBirthDateMonth** or **birthDateMonth**
+* **derivedBirthDateYear** or **birthDateYear**
 * **placeOfBirth**
+
+Consider the following Source XML Snippet;
 
 ### Source XIP Example Snippet
 
@@ -86,9 +91,13 @@ The following XML elements are searched for (and used).
 
 ### Result BIA ScopeContent (**Unescaped** XML)
 
+The following XML Snippet shows how the XIP Snippet Above
+would route through to the ScopeContent, the XML shown below
+is **Unescaped** for Brevity, where in reality it is **Escaped XML**. 
+
 ```XML
 <ScopeContent>
-  <Description>
+  <Description> <!-- Unescaped Content Inside -->
     <scopecontent>
       <p>Name: <persname><emph altrenderer="forenames">Alex</emph>
       <emph altrenderer="surname">Smith</emph>
@@ -104,9 +113,6 @@ The following XML elements are searched for (and used).
   </Description>
 </ScopeContent>
 ```
-
-
-
 
 ## <a name="c2"></a>2. Description Closure Status is CLOSED
 
