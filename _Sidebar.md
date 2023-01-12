@@ -27,6 +27,9 @@
       * [ClosureStatus Element](InformationAsset_ClosureStatus_Branch_A)
       * [ScopeContent Element](InformationAsset_ScopeContent_Branch_A)
       * [Arrangement Element](InformationAsset_Arrangement_Branch_A)
+      * [AdministrativeBackground Element](InformationAsset_AdministrativeBackground_Branch_A)
+      * [CorporateNames Element](InformationAsset_CorporateNames_Branch_A)
+      * [BatchId Element](InformationAsset_BatchId_Branch_A)
     * [Built by xip-to-bia-v4-b.xslt (Branch B)](InformationAsset-via-B)
 * [Custom DataTypes](Custom-Datatypes)
 
