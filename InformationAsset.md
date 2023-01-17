@@ -1,19 +1,15 @@
 ## InformationAsset and how it is built
 
-Each Result `InformationAsset` element is built largely
-from a Source `DeliverableUnit`.
+`InformationAsset` elements are built primarily from
+source XIP `DeliverableUnit` elements and are mapped 1 to 1.
 
-Exactly how each `InformationAsset` is produced and the logic chosen
-on how to build it differs depending on the presence of elements
-within the InformationAsset.
+However, different logic is chosen on exactly how to build
+each `InformationAsset` depending on the presence of particular
+elements / data within each source `DeliverableUnit`.
 
-```
-= http://nationalarchives.gov.uk/metadata/
-tna = http://nationalarchives.gov.uk/metadata/tna#
-```
+**IF** the source `DeliverableUnit` element contains a `metadata` element from the namespace `http://nationalarchives.gov.uk/metadata/tna#`, then the `InformationAsset` element will be built largely from `xip-to-bia-v4-a.xslt` [(Branch A)](InformationAsset-via-A)
 
-* **If** the `DeliverableUnit` element contains a `metadata` element in the namespace `http://nationalarchives.gov.uk/metadata/tna#`, the `InformationAsset` element will be built largely from [xip-to-bia-v4-a.xslt (Branch A)](InformationAsset-via-A)
-* **Else If** the `DeliverableUnit` element contains a `metadata` element in the namespace `http://nationalarchives.gov.uk/metadata/`, the `InformationAsset` element will be built largely from xip-to-bia-v4-b.xslt (Branch B)
+**ELSE IF** the source `DeliverableUnit` element contains a `metadata` element from the namespace `http://nationalarchives.gov.uk/metadata/`, then the `InformationAsset` element will be built largely from `xip-to-bia-v4-b.xslt` (Branch B)
 
 ```XML
 <XIP xmlns="http://www.tessella.com/XIP/v4">
