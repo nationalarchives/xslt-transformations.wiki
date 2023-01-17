@@ -3,8 +3,6 @@
 This document covers the `redacted_add_du_for_discovery.xslt`, how it works
 from a high level as well as more detailed information.
 
-This is a DRAFT document and is subject to further updates.
-
 ## High Level View
 
 * This XSLT enriches / adds to XIP documents

@@ -1,4 +1,4 @@
-    # xip-to-bia-v4-a.xslt
+# xip-to-bia-v4-a.xslt (XIP to BIA Converter)
 
 This document covers the `xip-to-bia-v4-a.xslt`, how it works
 from a high level as well as more detailed information.
@@ -54,6 +54,4 @@ The XSLT will produce a BIA Document (root node `BIA`).
 | DeliverableUnit | [InformationAsset](InformationAsset) |
 | DeliverableUnit | AccessRegulation |
 | Manifestation   | Replica          |
-
-## InformationAsset, when built by xip-to-bia-v4-b.xslt
 
