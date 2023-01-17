@@ -8,14 +8,14 @@ depending on the source data.
 
 The XSLT looks at the following XPath locations to determine the CoveringDates 
 
-| XPath Source Location                                                                             | Preference | Expects                              |
-|---------------------------------------------------------------------------------------------------|------------|--------------------------------------|
-| DeliverableUnit/Metadata/tna:metadata//tna:Cataloguing/tna:hearing_date                           | 1          | Slash Date                           |
-| DeliverableUnit/Metadata/tna:metadata//tna:Cataloguing/tna:curatedDate                            | 2          | dateTime, raw text                   |
-| DeliverableUnit/Metadata/tna:metadata//tna:Cataloguing/dc:coverage/tna:dateRange                  | 3          | raw text (passes straight through)   |
-| DeliverableUnit/Metadata/tna:metadata//tna:Cataloguing/dc:coverage/tna:CoveringDates/tna:fullDate | 4          | raw text (passes straight through)   |
-| DeliverableUnit/Metadata/tna:metadata//tna:Cataloguing/dc:coverage (see **Taking a Date Range**)  | 5          | date, dateTime, slash date, raw text |
-| DeliverableUnit/Metadata/tna:metadata//dc:modified                                                | 6          | dateTime                             |
+| XPath Source Location                                                                             | Preference | Expects                                                             |
+|---------------------------------------------------------------------------------------------------|------------|---------------------------------------------------------------------|
+| DeliverableUnit/Metadata/tna:metadata//tna:Cataloguing/tna:hearing_date                           | 1          | [Slash Date](Custom-Datatypes#slash-date)                           |
+| DeliverableUnit/Metadata/tna:metadata//tna:Cataloguing/tna:curatedDate                            | 2          | dateTime, raw text                                                  |
+| DeliverableUnit/Metadata/tna:metadata//tna:Cataloguing/dc:coverage/tna:dateRange                  | 3          | raw text (passes straight through)                                  |
+| DeliverableUnit/Metadata/tna:metadata//tna:Cataloguing/dc:coverage/tna:CoveringDates/tna:fullDate | 4          | raw text (passes straight through)                                  |
+| DeliverableUnit/Metadata/tna:metadata//tna:Cataloguing/dc:coverage (see **Taking a Date Range**)  | 5          | date, dateTime, [slash date](Custom-Datatypes#slash-date), raw text |
+| DeliverableUnit/Metadata/tna:metadata//dc:modified                                                | 6          | dateTime                                                            |
 
 ### Taking a Date Range
 
@@ -43,8 +43,8 @@ DeliverableUnit/Metadata/tna:metadata//tna:Cataloguing/dc:coverage/tna:CoveringD
 
 The XSLT looks to find an **end date** from XPath locations:
 
-| XPath Location                                                                                   | Preference | Expects                                 |
-|--------------------------------------------------------------------------------------------------|------------|-----------------------------------------|
-| DeliverableUnit/Metadata/tna:metadata//tna:Cataloguing/dc:coverage/tna:CoveringDates/tna:endDate | 1          | dateTime, date, slash date, or raw text |
-| DeliverableUnit/Metadata/tna:metadata//dc:modified                                               | 2          | dateTime                                | 
+| XPath Location                                                                                   | Preference | Expects                                                                |
+|--------------------------------------------------------------------------------------------------|------------|------------------------------------------------------------------------|
+| DeliverableUnit/Metadata/tna:metadata//tna:Cataloguing/dc:coverage/tna:CoveringDates/tna:endDate | 1          | dateTime, date, [slash date](Custom-Datatypes#slash-date), or raw text |
+| DeliverableUnit/Metadata/tna:metadata//dc:modified                                               | 2          | dateTime                                                               | 
 
