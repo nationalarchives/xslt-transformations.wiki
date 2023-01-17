@@ -3,7 +3,7 @@
 The `BatchId` element is *always* produced.
 
 It is directly taken from the `tna:batchIdentifier` element
-within the `Cataloguing` area of the `DerivedUnit` that is
+within the `Cataloguing` area of the `DeliverableUnit` that is
 currently being processed.
 
 ```XPath

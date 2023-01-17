@@ -2,7 +2,7 @@
 
 The `AdministrativeBackground` element directly comes from
 the `tna:administrativeBackground` element in the Cataloguing
-area of the `DerivedUnit` that is currently being processed.
+area of the `DeliverableUnit` that is currently being processed.
 
 ```XPath
 XIP/DeliverableUnits/DeliverableUnit/tna:metadata//tna:Cataloguing/tna:administrativeBackground

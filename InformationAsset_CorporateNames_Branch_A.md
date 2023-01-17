@@ -2,7 +2,7 @@
 
 The `CorporateNames` element and it's content
 directly derives from the `tna:corporateBody` element
-in the Cataloguing area of the `DerivedUnit` that is
+in the Cataloguing area of the `DeliverableUnit` that is
 currently being processed.
 
 ```XPath
@@ -20,8 +20,8 @@ a `CorporateName` and `Corporate_Body_Name_Text` descendents.
 <tna:cataloguing>
   <tna:Cataloguing>
     <tna:corporateBody>The National Archives</tna:corporateBody>
-  </tna:cataloguing>
-</tna:Cataloguing>
+  </tna:Cataloguing>
+</tna:cataloguing>
 ```
 
 ### Result Output Example
