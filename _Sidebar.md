@@ -1,3 +1,4 @@
+* [Index](Home) 
 * [redacted_add_du_for_discovery.xslt](redacted_add_du_for_discovery.xslt)
 * [xip-to-bia-v4-a.xslt](xip-to-bia-v4-a.xslt)
   * [InformationAsset Elements](InformationAsset)
