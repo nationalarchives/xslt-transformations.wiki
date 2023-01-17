@@ -1,4 +1,4 @@
-## RestrictionsOnUse Element (via xip-to-bia-v4-a.xslt)
+## RestrictionOnUse Element (via xip-to-bia-v4-a.xslt)
 
 *TODO*
 
