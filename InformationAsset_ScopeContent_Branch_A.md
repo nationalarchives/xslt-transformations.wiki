@@ -6,21 +6,32 @@ and a child `Description` element within that.
 This page documents the logic of what value is
 inserted into this child `Description` element of `ScopeContent`.
 
+The data found within the `ScopeContent` / `Description` element feeds through
+to the **Description Area** when viewing a
+Record on the [Discovery Website](https://discovery.nationalarchives.gov.uk/details/r/f4c21818bb954326a7bf52c3755fab80).
+
+![Discovery Website Screenshot](/home/work/Documents/tna/wiki/images/scope-content-example.png)
+
 It is important to note that the XSLT, in some cases produces
 text content which is Semi-Structured / **escaped** XML content
-within the Description element, see the following hypothetical example:
+within the Description element.
+
+This is because the XML Schema definition for [ScopeContent / Description](../blob/main/src/main/resources/TransferMessages_Command.xsd#L181)
+only supports text, but not additional markup.
+
+See the following hypothetical example:
 
 ```XML
 <ScopeContent>
   <Description>
       A sample description 
-      &lt;lb/&gt; Department: Office1
-      &lt;lb/&gt; Category: Boxes
-      &lt;scopecontent&gt;
-        &lt;language name=&quot;English&quot;&gt;
-          &lt;filename&gt; file.txt &lt;/filename&gt;
-        &lt;/language&gt;
-      &lt;/scopecontent&gt;
+      &amp;lt;lb/&amp;gt; Department: Office1
+      &amp;lt;lb/&amp;gt; Category: Boxes
+      &amp;lt;scopecontent&amp;gt;
+        &amp;lt;language name=&quot;English&quot;&amp;gt;
+          &amp;lt;filename&amp;gt; file.txt &amp;lt;/filename&amp;gt;
+        &amp;lt;/language&amp;gt;
+      &amp;lt;/scopecontent&amp;gt;
   </Description>
 </ScopeContent>
 ```
