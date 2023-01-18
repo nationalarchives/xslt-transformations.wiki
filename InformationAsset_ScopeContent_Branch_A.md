@@ -25,13 +25,13 @@ See the following hypothetical example:
 <ScopeContent>
   <Description>
       A sample description 
-      &amp;lt;lb/&amp;gt; Department: Office1
-      &amp;lt;lb/&amp;gt; Category: Boxes
-      &amp;lt;scopecontent&amp;gt;
-        &amp;lt;language name=&quot;English&quot;&amp;gt;
-          &amp;lt;filename&amp;gt; file.txt &amp;lt;/filename&amp;gt;
-        &amp;lt;/language&amp;gt;
-      &amp;lt;/scopecontent&amp;gt;
+      &lt;lb/&gt; Department: Office1
+      &lt;lb/&gt; Category: Boxes
+      &lt;scopecontent&gt;
+        &lt;language name=&quot;English&quot;&gt;
+          &lt;filename&gt; file.txt &lt;/filename&gt;
+        &lt;/language&gt;
+      &lt;/scopecontent&gt;
   </Description>
 </ScopeContent>
 ```
