@@ -10,7 +10,7 @@ The data found within the `ScopeContent` / `Description` element feeds through
 to the **Description Area** when viewing a
 Record on the [Discovery Website](https://discovery.nationalarchives.gov.uk/details/r/f4c21818bb954326a7bf52c3755fab80).
 
-![Discovery Website Screenshot](/home/work/Documents/tna/wiki/images/scope-content-example.png)
+![Discovery Website Screenshot](images/scope-content-example.png)
 
 It is important to note that the XSLT, in some cases produces
 text content which is Semi-Structured / **escaped** XML content
