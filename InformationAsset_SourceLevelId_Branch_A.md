@@ -7,7 +7,7 @@ presence of an RDF/XML element, one of `tna:itemIdentifier`,
 `tna:pieceIdentifier` or `tna:seriesIdentifier`.
 
 If it finds none of these elements present, then it produce an
-empty `<SourceLevelId />` element.  
+empty `<SourceLevelId />` element.
 
 | Mapping Condition              | SourceLevelId |
 |--------------------------------|---------------|
@@ -16,3 +16,21 @@ empty `<SourceLevelId />` element.
 | if tna:seriesIdentifier exists | 3             |
 | Fallback / Defaults to         | empty value   |
 
+### Source XIP (example)
+
+```XML
+<tna:cataloguing xmlns:tna="http://nationalarchives.gov.uk/metadata/tna#">
+  <tna:Cataloguing>
+
+    <!-- presence of itemIdentifier, SourceLevelId = 7 -->
+    <tna:itemIdentifier />
+
+    <!-- presence of pieceIdentifier, SourceLevelId = 6 -->
+    <tna:pieceIdentifier />
+
+    <!-- presence of seriesIdentifier, SourceLevelId = 3 -->
+    <tna:seriesdentifier />
+    
+  </tna:Cataloguing>
+</tna:cataloguing>	
+```
