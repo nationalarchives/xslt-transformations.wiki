@@ -7,7 +7,7 @@ The XSLT looks at 3 things when considering to produce a `RecordOpeningDate` ele
 
 1. The `c:closureType` element, within the `DeliverableUnit` we are processing
 2. The `c:closureCode` element, within the `DeliverableUnit` we are processing
-3. The presence of the Global XSLT Parameter `record-opening-date`
+3. The presence of the Global XSLT Parameter [record-opening-date](xip-to-bia-v4-a.xslt#parameters)
 
 If a `RecordOpeningDate` element is produced, it will be in [Reverse Sequential Date](Custom-Datatypes#reverse-sequential-date) Format.
 
