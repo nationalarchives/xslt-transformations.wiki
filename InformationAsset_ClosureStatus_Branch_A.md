@@ -22,8 +22,6 @@ The XSLT uses the Logic Below for determining the Output Value of the `ClosureSt
 
 ### Sample Source XIP DeliverableUnit with a Closure
 
-## Sample Source XIP XML content
-
 ```XML
 <DeliverableUnit xmlns="http://www.tessella.com/XIP/v4">
   <Metadata>
