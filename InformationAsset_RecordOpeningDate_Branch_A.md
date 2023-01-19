@@ -13,10 +13,10 @@ If a `RecordOpeningDate` element is produced, it will be in [Reverse Sequential 
 
 ### Global XSLT Parameter "record-opening-date"
 
-This global XSLT Parameter `record-opening-date` is optional.
+This global XSLT Parameter [record-opening-date](xip-to-bia-v4-a.xslt#parameters) is optional.
 If the value is set, it should be a `xs:date`, i.e. `"2022-04-22"`.
 
-If the Global XSLT Parameter `record-opening-date` is not set,
+If the Global XSLT Parameter [record-opening-date](xip-to-bia-v4-a.xslt#parameters) is not set,
 it will be set to the "current date" providing the first `DeliverableUnit`'s `CatalogueReference`
 in the Input XIP file is a "Born Digital Reference". i.e. the `CatalogueReference` text either
 ends with `"/Z"` OR contains  the text string `"/Z/"`.
@@ -36,11 +36,11 @@ checked by the XSLT and what is produced if those Conditions are met.
 
 # Condtion A / 0
 
-| Source Value                                                                        | Preference |
-|-------------------------------------------------------------------------------------|------------|
-| **"record-opening-date"** Global Parameter (expects xs:date)                        | 1          | 
-| DeliverableUnit/Metadata/tna:metadata/c:closure/c:openingDate (expects xs:dateTime) | 2          |
-| today's current date                                                                | 3          |
+| Source Value                                                                               | Preference |
+|--------------------------------------------------------------------------------------------|------------|
+| [record-opening-date](xip-to-bia-v4-a.xslt#parameters) Global Parameter (expects xs:date)  | 1          | 
+| DeliverableUnit/Metadata/tna:metadata/c:closure/c:openingDate (expects xs:dateTime)        | 2          |
+| today's current date                                                                       | 3          |
 
 ## Sample Source XIP XML content
 
