@@ -28,7 +28,7 @@
       * [ClosureCode Element](InformationAsset_ClosureCode_Branch_A)
       * [RecordOpeningDate Element](InformationAsset_RecordOpeningDate_Branch_A)
       * [ClosureStatus Element](InformationAsset_ClosureStatus_Branch_A)
-      * [RestrictionOnUse Element](InformationAsset_RestrictionOnUse_Branch_A) (*TODO*)
+      * [RestrictionOnUse Element](InformationAsset_RestrictionOnUse_Branch_A)
       * [ImmediateSourceOfAcquisition Element](InformationAsset_ImmediateSourceOfAcquisition_Branch_A) (_N/P_)
       * [CustodialHistory Element](InformationAsset_CustodialHistory_Branch_A) (_N/P_)
       * [AccumulationDates Element](InformationAsset_AccumulationDates_Branch_A) (_N/P_)
