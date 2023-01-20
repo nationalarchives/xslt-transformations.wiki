@@ -27,7 +27,7 @@ The XSLT performs the following:
 * Converts remaining underscores "`_`" in the resource URI to a spaces "` `"
 * Separates Individual Rights Entities by commas `Entity 1, Entity 2, Entity 3`
 * Prefixes all of this with the  string "`Copyright: `"
-* A `RestrictionOnUse` element *will not be produced* if a single `dc:rights` resource URIs (Attribute) OR inner text values contain the word "`Crown`".   
+* A `RestrictionOnUse` element **will not be produced** if a single `dc:rights` resource URIs (Attribute) OR inner text values contain the word "`Crown`".   
 
 #### Example 1 (Before and After), THREE dc:rights elements
 
