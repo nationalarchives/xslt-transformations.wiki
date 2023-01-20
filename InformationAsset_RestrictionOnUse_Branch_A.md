@@ -3,20 +3,20 @@
 Within the `DeliverableUnit` we are processing,
 the XSLT looks at two places within the `tna:Cataloguing`
 to produce the `RestrictionOnUse` element, namely
-`tna:restrictionsOnUse` and `dc:rights`.
+`tna:restrictionOnUse` and `dc:rights`.
 
 | XPath                                                                        | Preference |
 |------------------------------------------------------------------------------|------------|
 | DeliverableUnit/Metadata/tna:metadata//tna:Cataloguing/tna:restrictionOnUse  | 1          |
 | DeliverableUnit/Metadata/tna:metadata//tna:Cataloguing/dc:rights             | 2          |
 
-If the `tna:restrictionsOnUse` element is found,
+* If the `tna:restrictionOnUse` element is found,
 the XSLT will simply take and use the text content
-from that element, straight.
-
-Otherwise, if the Dublin Core `dc:rights` element
-is found, it handles that a bit different, which
-is covered in the section just below.
+from that element, as is.
+* Otherwise, if the Dublin Core `dc:rights` element
+is found, there is additional logic which
+is covered in the section below.
+* If neither element is found, a `RestrictionOnUse` element will not be produced
 
 ### Producing a RestrictionOnUse from 1 or more dc:rights element(s)
 
@@ -29,7 +29,7 @@ The XSLT performs the following:
 * Prefixes all of this with the  string "`Copyright: `"
 * A `RestrictionOnUse` element *will not be produced* if a single `dc:rights` resource URIs (Attribute) OR inner text values contain the word "`Crown`".   
 
-### Example 1 (Before and After), THREE dc:rights elements
+#### Example 1 (Before and After), THREE dc:rights elements
 
 Source XML Content:
 
@@ -61,7 +61,7 @@ Result XML Content:
 <RestrictionOnUse>Copyright: Matchbox Corp, XML London, Acme Limited</RestrictionOnUse>
 ```
 
-### Example 2 (Before and After), ONE dc:rights element
+#### Example 2 (Before and After), ONE dc:rights element
 
 Source XML Content:
 
@@ -91,7 +91,7 @@ Result XML Content:
 <RestrictionOnUse>Copyright: XML London</RestrictionOnUse>
 ```
 
-### Caveat (RestrictionOnUse not being produced) 
+#### Where RestrictionOnUse is NOT Produced
 
 The `RestrictionOnUse` element will NOT be produced
 if any `dc:rights` resource URIs or text values contain the
