@@ -22,7 +22,7 @@
       * [MapScaleNumber Element](InformationAsset_MapScaleNumber_Branch_A) (_N/P_)
       * [PhysicalCondition Element](InformationAsset_PhysicalCondition_Branch_A)
       * [HeldBy Element](InformationAsset_HeldBy_Branch_A)
-      * [Note Element](InformationAsset_Note_Branch_A) (*TODO*)
+      * [Note Element](InformationAsset_Note_Branch_A)
       * [AccessConditions Element](InformationAsset_AccessConditions_Branch_A) (_N/P_)
       * [ClosureType Element](InformationAsset_ClosureType_Branch_A)
       * [ClosureCode Element](InformationAsset_ClosureCode_Branch_A)
