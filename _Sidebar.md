@@ -37,7 +37,7 @@
       * [LocationOfOriginals Element](InformationAsset_LocationOfOriginals_Branch_A) (_N/P_)
       * [CopiesInformation Element](InformationAsset_CopiesInformation_Branch_A) (_N/P_)
       * [ScopeContent Element](InformationAsset_ScopeContent_Branch_A)
-      * [RelatedMaterials Element](InformationAsset_RelatedMaterials_Branch_A) (*TODO*)
+      * [RelatedMaterials Element](InformationAsset_RelatedMaterials_Branch_A)
       * [SeparatedMaterials Element](InformationAsset_SeparatedMaterials_Branch_A) (_N/P_)
       * [Arrangement Element](InformationAsset_Arrangement_Branch_A)
       * [PublicationNote Element](InformationAsset_PublicationNote_Branch_A) (_N/P_)
