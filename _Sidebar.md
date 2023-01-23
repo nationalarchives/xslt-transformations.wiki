@@ -47,7 +47,7 @@
       * [PersonalNames Element](InformationAsset_PersonalNames_Branch_A) (_N/P_)
       * [Places Element](InformationAsset_Places_Branch_A) (_N/P_)
       * [Subjects Element](InformationAsset_Subjects_Branch_A) (_N/P_)
-      * [BatchId Element](InformationAsset_BatchId_Branch_A) (**TODO**)
+      * [BatchId Element](InformationAsset_BatchId_Branch_A)
       * [CoveringFromDate Element](InformationAsset_CoveringFromDate_Branch_A) (**TODO**)
       * [CoveringToDate Element](InformationAsset_CoveringToDate_Branch_A) (**TODO**)
       * [LiveFlag Element](InformationAsset_LiveFlag_Branch_A) (**TODO**)
