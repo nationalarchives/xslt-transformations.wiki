@@ -1,7 +1,7 @@
 ## CoveringDates Element (via xip-to-bia-v4-a.xslt)
 
-The expected format of `CoveringDates` appears to be a [Reverse Sequential Date](Custom-Datatypes#reverse-sequential-date)
-OR a [Reverse Sequential Date Range](Custom-Datatypes#reverse-sequential-date-range).
+The expected format of `CoveringDates` appears to be a [Pretty Reverse Sequential Date](Custom-Datatypes#pretty-reverse-sequential-date)
+OR a [Pretty Reverse Sequential Date Range](Custom-Datatypes#pretty-reverse-sequential-date-range).
 
 It is possible for the XSLT to produce another format in place of this
 depending on the source data.
@@ -21,15 +21,15 @@ The XSLT looks at the following XPath locations to determine the CoveringDates
 
 If a higher preference date has not been obtained and the
 `dc:coverage` element exists, the XSLT will Attempt
-to build a Date Range and produce a [Reverse Sequential Date Range](Custom-Datatypes#reverse-sequential-date-range).
+to build a Date Range and produce a [Pretty Reverse Sequential Date Range](Custom-Datatypes#pretty-reverse-sequential-date-range).
 
 The XSLT will first try to find a **start date** and an
 **end date**.
 
 If it is unable to find an end date, or if the end date
 it does find happens to be the same as the start date,
-then it will simply show a single [Reverse Sequential Date](Custom-Datatypes#reverse-sequential-date)
-and not a [Range](Custom-Datatypes#reverse-sequential-date-range).
+then it will simply show a single [Pretty Reverse Sequential Date](Custom-Datatypes#pretty-reverse-sequential-date)
+and not a [Range](Custom-Datatypes#pretty-reverse-sequential-date-range).
 
 #### Logic for determining the Range Start Date
 
