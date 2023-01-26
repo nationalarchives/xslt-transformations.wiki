@@ -69,6 +69,12 @@ from the original `DeliverableUnit` when using **Code Branch A**.
 &nbsp;&nbsp;&nbsp;&nbsp;[&lt;Places /&gt;](InformationAsset_Places_Branch_A) &lt;!-- Never Produced --&gt;<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[&lt;Subjects /&gt;](InformationAsset_Subjects_Branch_A) &lt;!-- Never Produced --&gt;<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[&lt;BatchId /&gt;](InformationAsset_BatchId_Branch_A)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[&lt;CoveringFromDate /&gt;](InformationAsset_CoveringFromDate_Branch_A)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[&lt;CoveringToDate /&gt;](InformationAsset_CoveringToDate_Branch_A)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[&lt;LiveFlag /&gt;](InformationAsset_LiveFlag_Branch_A)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[&lt;Digitized /&gt;](InformationAsset_Digitized_Branch_A)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[&lt;ReplicaIdentities /&gt;](InformationAsset_ReplicaIdentities_Branch_A)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[&lt;Tag Element /&gt;](InformationAsset_Tag_Branch_A) &lt;!-- Never Produced --&gt;<br/>
 &lt;/InformationAsset&gt;
 
 

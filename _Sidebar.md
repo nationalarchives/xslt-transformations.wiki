@@ -53,7 +53,7 @@
       * [LiveFlag Element](InformationAsset_LiveFlag_Branch_A)
       * [Digitized Element](InformationAsset_Digitized_Branch_A)
       * [ReplicaIdentities Element](InformationAsset_ReplicaIdentities_Branch_A) (**TODO**)
-      * [Tag Element](InformationAsset_Tag_Branch_A) (**TODO**)
+      * [Tag Element](InformationAsset_Tag_Branch_A) (_N/P_)
     * [Built by xip-to-bia-v4-b.xslt (Branch B)](InformationAsset-via-B)
 * [Custom DataTypes](Custom-Datatypes)
 
