@@ -3,16 +3,16 @@
 ## Source data locations
 
 The XSLT looks at the following locations to find a value for
-the `CoveringFromDate` element. 
+the `CoveringFromDate` element.
 
-| XPath                                                    | Preference | XSLT Expects                                                                                                                                                                      |
-|----------------------------------------------------------|------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| $cataloguing/tna:hearing_date                            | 1          | [Slash Date](Custom-Datatypes#slash-date)                                                                                                                                         |
-| $cataloguing/tna:curatedDate                             | 2          | xs:dateTime, [Catalogue Date](Custom-Datatypes#catalogue-date), [Catalogue Date Range](Custom-Datatypes#catalogue-date-range)                                                     |
-| $cataloguing/dc:coverage/tna:dateRange                   | 3          | [Catalogue Date](Custom-Datatypes#catalogue-date), [Catalogue Date Range](Custom-Datatypes#catalogue-date-range)                                                                  |
-| $cataloguing/dc:coverage/tna:CoveringDates/tna:fullDate  | 4          | [Catalogue Date](Custom-Datatypes#catalogue-date), [Catalogue Date Range](Custom-Datatypes#catalogue-date-range)                                                                  |
-| $cataloguing/dc:coverage/tna:CoveringDates/tna:startDate | 5          | xs:date, xs:dateTime, [Slash Date](Custom-Datatypes#slash-date), [Catalogue Date](Custom-Datatypes#catalogue-date), [Catalogue Date Range](Custom-Datatypes#catalogue-date-range) |
-| $metadata//dc:modified                                   | 6          | xs:dateTime                                                                                                                                                                       |
+| XPath                                                                                              | Preference | XSLT Expects                                                                                                                                                                        |
+|----------------------------------------------------------------------------------------------------|------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| DeliverableUnit/Metadata/tna:metadata//tna:Cataloguing/tna:hearing_date                            | 1          | [Slash Date](Custom-Datatypes#slash-date)                                                                                                                                           |
+| DeliverableUnit/Metadata/tna:metadata//tna:Cataloguing/tna:curatedDate                             | 2          | xs:dateTime, [Catalogue Date](Custom-Datatypes#catalogue-date), [Catalogue Date Range](Custom-Datatypes#catalogue-date-range)                                                       |
+| DeliverableUnit/Metadata/tna:metadata//tna:Cataloguing/dc:coverage/tna:dateRange                   | 3          | [Catalogue Date](Custom-Datatypes#catalogue-date), [Catalogue Date Range](Custom-Datatypes#catalogue-date-range)                                                                    |
+| DeliverableUnit/Metadata/tna:metadata//tna:Cataloguing/dc:coverage/tna:CoveringDates/tna:fullDate  | 4          | [Catalogue Date](Custom-Datatypes#catalogue-date), [Catalogue Date Range](Custom-Datatypes#catalogue-date-range)                                                                    |
+| DeliverableUnit/Metadata/tna:metadata//tna:Cataloguing/dc:coverage/tna:CoveringDates/tna:startDate | 5          | xs:date, xs:dateTime, [Slash Date](Custom-Datatypes#slash-date), [Catalogue Date](Custom-Datatypes#catalogue-date), [Catalogue Date Range](Custom-Datatypes#catalogue-date-range)   |
+| DeliverableUnit/Metadata/tna:metadata//dc:modified                                                 | 6          | xs:dateTime                                                                                                                                                                         |
 
 If a suitable value is found at an XPath location in the expected format,
 a `CoveringFromDate` element will be produced
