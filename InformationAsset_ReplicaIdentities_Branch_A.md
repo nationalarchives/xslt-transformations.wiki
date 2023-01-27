@@ -18,10 +18,10 @@ which is detailed here.
    to have a `FileRef` element equal to `$ManifestationFileRef`
    **AND** a `Directory` element equal to `false`
 
-5. Providing we successfully navigated all prior 4 steps and found at least
+5. Providing we successfully navigated all 4 prior steps and found at least
    one suitable `File` element, we take the `ManifestationRef` element value
-   from the `Manifestation` element we found at point 2 and we use this
-   value when producing the `ReplicaIdentities` structure. 
+   from the `Manifestation` element we found at point 2 and use this
+   value when producing a `ReplicaIdentities` structure. 
 
 ### Sample Source XIP Input
 
