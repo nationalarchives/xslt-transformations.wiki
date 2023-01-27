@@ -3,6 +3,8 @@
 Quite a degree of logic goes into producing a `ReplicaIdentities` element,
 which is detailed here.
 
+### Navigation Logic to produce a ReplicaIdentities structure 
+
 1. For the `DeliverableUnit` we are processing, get the `DeliverableUnitRef`
    value, let's refer to this as `$DeliverableUnitRef`
 
@@ -21,10 +23,11 @@ which is detailed here.
    from the `Manifestation` element we found at point 2 and we use this
    value when producing the `ReplicaIdentities` structure. 
 
-### Sample Source Input
+### Sample Source XIP Input
 
-Use the following Source XIP Input example, to follow the logic outlined
-above, which will produce the `ReplicaIdentities` structure, below
+Follow the logic outlined above, using the following sample source XIP
+input XML as a guide, to see how the following sample `ReplicaIdentities`
+output structure is produced
 
 ```XML
 <XIP xmlns="http://www.tessella.com/XIP/v4">
