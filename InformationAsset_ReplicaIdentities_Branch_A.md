@@ -33,24 +33,26 @@ output structure is produced
 <XIP xmlns="http://www.tessella.com/XIP/v4">
     
   <DeliverableUnits>
+
     <DeliverableUnit>
       <!-- See Point 1, Above -->
       <DeliverableUnitRef>883dc485-4e20-46e0-b79a-57779e7957e0</DeliverableUnitRef>
     </DeliverableUnit>
+
+    <Manifestation>
+      <!-- See Point 2, Above -->
+      <DeliverableUnitRef>883dc485-4e20-46e0-b79a-57779e7957e0</DeliverableUnitRef>
+
+      <!-- See Point 5, Above -->
+      <ManifestationRef>7ee73a25-9d3e-4537-9a89-2d612d44499f</ManifestationRef>
+
+      <!-- See Point 3, Above -->
+      <ManifestationFile>
+        <FileRef>6779ff71-46ab-486a-a47b-1f8d22de0402</FileRef>
+      </ManifestationFile>
+    </Manifestation>
+
   </DeliverableUnits>
-
-  <Manifestation>
-    <!-- See Point 2, Above -->
-    <DeliverableUnitRef>883dc485-4e20-46e0-b79a-57779e7957e0</DeliverableUnitRef>
-
-    <!-- See Point 5, Above -->
-    <ManifestationRef>7ee73a25-9d3e-4537-9a89-2d612d44499f</ManifestationRef>
-
-    <!-- See Point 3, Above -->
-    <ManifestationFile>
-      <FileRef>6779ff71-46ab-486a-a47b-1f8d22de0402</FileRef>
-    </ManifestationFile>
-  </Manifestation>
 
   <Files>
     <File>
