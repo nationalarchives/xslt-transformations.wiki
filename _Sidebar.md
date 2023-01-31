@@ -55,6 +55,7 @@
       * [ReplicaIdentities Element](InformationAsset_ReplicaIdentities_Branch_A)
       * [Tag Element](InformationAsset_Tag_Branch_A) (_N/P_)
     * [Built by xip-to-bia-v4-b.xslt (Branch B)](InformationAsset-via-B)
+  * [Replica Elements](Replica)
 * [Custom DataTypes](Custom-Datatypes)
 
 
