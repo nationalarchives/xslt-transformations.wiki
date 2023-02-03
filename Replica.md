@@ -10,7 +10,7 @@ source XIP `Manifestation` element at `/XIP/Manifestation`.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Folio&gt;<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;FolioId /&gt;](#FolioId)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;DigitalFiles&gt;](#DigitalFiles)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;!-- List of Digital Files --&gt;<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;!-- List of [DigitalFile](DigitalFile) Elements --&gt;<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;/DigitalFiles&gt;](#DigitalFiles)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/Folio&gt;<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&lt;/Folios&gt;<br/>
@@ -55,14 +55,14 @@ For `$DeliverableUnit`, see the [Associated Deliverable Unit](#AssociatedDeliver
 ### <a id="DigitalFiles"></a> Digital Files (Descendant of Folios Element).
 
 For the given `Manifestation` element we are processing (producing a `Replica`),
-the XSLT **can** create a number of `DigitalFile` elements,
+the XSLT **can** create a number of [DigitalFile](DigitalFile) elements,
 within `Replica/Folios/Folio/DigitalFiles`.
 
-Each outputted `DigitalFile` element is mapped primarily from an
+Each outputted [DigitalFile](DigitalFile) element is mapped primarily from an
 input XIP `File` (XPath: `/XIP/Files/File`).
 
 The logic to select which input `File` elements are chosen to map through
-into the output `DigitalFiles` section is outlined below:
+to output [DigitalFile](DigitalFile) elements is outlined below:
 
 1. Take the value `ManifestationFile/FileRef` value within the `Manifestation`
    element we are processing, let's call this `$ManifestationFileRef`.
@@ -79,7 +79,7 @@ into the output `DigitalFiles` section is outlined below:
     <Folio>
       <FolioId>$IAID</FolioId>
       <DigitalFiles>
-        <!-- see Digital Files Below -->
+        <!-- List of DigitalFile Elements -->
       </DigitalFiles>
     </Folio>
   </Folios>
