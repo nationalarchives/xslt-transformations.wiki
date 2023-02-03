@@ -87,7 +87,7 @@ The namespace sf in the above XPath is "`http://www.nationalarchives.gov.uk/pron
 The XPath searches for a `MIMEType` Attribute on a `FileFormat` element,
 where it's `PUID` Attribute is equal to `File/FormatInfo/FormatPUID`.
 
-So, if the FileFormat was `x-fmt/10` 
+So, if the FormatPUID was `x-fmt/10` 
 
 ```XML
 <File>
