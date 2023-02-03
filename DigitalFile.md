@@ -61,11 +61,67 @@ original `File/FileName`. Because of this, the new ORDER of the outputted
 
 ### DigitalFileSize
 
+The value of the Source `File/FileSize` divided by 1024.
+
+Only an integer with no decimal places will be produced by the XSLT.
+
+In the XML Schema, there is an Annotation for `DigitalFileSize`, stating:
+
+`defines file size in KB`
 
 ### DigitalFileNumberOfPages
+
+The total number of Source `File` elements which are being mapped into
+`DigitalFile` elements. Will be repeated for each `DigitalFile` element.
+
 ### DigitalFileFormat
+
+The XSLT attempts to open and perform a look-up inside the [Droid Signature File](xip-to-bia-v4-a.xslt#parameters) XML file. This was passed as a URI reference in the global XSLT parameter [droid-signature-file](xip-to-bia-v4-a.xslt#parameters).
+
+```XPath
+/sf:FFSignatureFile/sf:FileFormatCollection/sf:FileFormat[@PUID = $puid]/@MIMEType
+```
+
+The namespace sf in the above XPath is "`http://www.nationalarchives.gov.uk/pronom/SignatureFile`".
+
+The XPath searches for a `MIMEType` Attribute on a `FileFormat` element,
+where it's `PUID` Attribute is equal to `File/FormatInfo/FormatPUID`.
+
+So, if the FileFormat was `x-fmt/10` 
+
+```XML
+<File>
+  <FormatInfo>
+    <FormatPUID>x-fmt/10</FormatPUID>
+  </FormatInfo>
+</File>
+```
+
+It would get the MimeType `application/dbase` from the Signature DROID File.
+
+```XML
+<FileFormat ID="20" MIMEType="application/dbase"
+            Name="dBASE Database" PUID="x-fmt/10"
+            Version="IV">
+  <InternalSignatureID>544</InternalSignatureID>
+  <InternalSignatureID>545</InternalSignatureID>
+  <InternalSignatureID>546</InternalSignatureID>
+  <InternalSignatureID>547</InternalSignatureID>
+  <InternalSignatureID>548</InternalSignatureID>
+  <InternalSignatureID>549</InternalSignatureID>
+  <InternalSignatureID>550</InternalSignatureID>
+  <Extension>dbf</Extension>
+</FileFormat>
+```
+
 ### DigitalFilePUID
+
+This is sourced directly from `File/FormatInfo/FormatPUID`.
+
 ### DigitalFileServerLocation
+
+This element is never produced by the XSLT, but is included here for completeness 
+
 ### DigitalFileDirectory
 ### ClosureType
 ### ClosureCode
