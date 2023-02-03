@@ -120,7 +120,7 @@ This is sourced directly from `File/FormatInfo/FormatPUID`.
 
 ### DigitalFileServerLocation
 
-This element is never produced by the XSLT, but is included here for completeness 
+The XSLT currently, does not produce this Element.
 
 ### DigitalFileDirectory
 ### ClosureType
