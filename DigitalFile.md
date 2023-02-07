@@ -142,7 +142,7 @@ contains a Path consisting of 7 Path Segments, namely
 The XSLT will create a child `Folder` element within
 `DigitalFileDirectory` for each Path Segment.
 
-**IMPORTANT:** The XSLT maps across the `Folder` elements in reverse order,
+**IMPORTANT:** The XSLT maps across the Path Segments in reverse order,
 so if we take the `WorkingPath` example above, "FCO37-FSP026.105.92" will be
 mapped to a `Folder` structure first, followed by "105", then "105" and so on.
 
