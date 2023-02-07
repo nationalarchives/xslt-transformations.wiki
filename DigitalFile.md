@@ -142,9 +142,8 @@ contains a Path consisting of 7 Path Segments, namely
 The XSLT will create a number of child `Folder` elements, within
 `DigitalFileDirectory` for each Path Segment.
 
-Precisely how each `Folder` section is written and how a Path Segment
-maps to it can be affected by an
-external [Directories](xip-to-bia-v4-a.xslt#parameters)
+Precisely how each Path Segment is mapped to an Output `Folder` structure
+can be determined by an external [Directories](xip-to-bia-v4-a.xslt#parameters)
 XML File, which is set as a
 [Global XSLT Parameter](xip-to-bia-v4-a.xslt#parameters).
 
