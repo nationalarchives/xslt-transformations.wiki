@@ -142,38 +142,73 @@ contains a Path consisting of 7 Path Segments, namely
 The XSLT will create a number of child `Folder` elements, within
 `DigitalFileDirectory` for each Path Segment.
 
-Precisely how each Path Segment is mapped to an Output `Folder` structure
-can be determined by an external [Directories](xip-to-bia-v4-a.xslt#parameters)
-XML File, which is set as a
-[Global XSLT Parameter](xip-to-bia-v4-a.xslt#parameters).
+**IMPORTANT:** The XSLT maps across the `Folder` elements in reverse order,
+so if we take the `WorkingPath` example above, "FCO37-FSP026.105.92" will be
+mapped to a `Folder` structure first, followed by "105", then "105" and so on.
 
 #### Folder Elements
 
-The XSLT will produce 
-
-The XSLT pays attention to the required
-"[directories](xip-to-bia-v4-a.xslt#parameters)" Global Parameter.
-
-If a `WorkingPath` value was "`My/Folder/Structure`", this would result in
-3 `Folder` elements to be produced, each Folder element representing a Path
-Segment, i.e. "`My`", "`Folder`" and "`Structure`".
+Each BIA `Folder` structure must include at least a `Label` and an `ID` element,
+they optionally may include a `ParentId` element, see the following example: 
 
 ```XML
-<DigitalFileDirectory completePath="My/Folder/Structure">
-  <Folder>
-    <Label>Structure</Label>
-    <ID/>
-  </Folder>
-  <Folder>
-    <Label>Folder</Label>
-    <ID/>
-  </Folder>
-  <Folder>
-    <Label>My</Label>
-    <ID/>
-  </Folder>
-</DigitalFileDirectory>
+<Folder>
+  <Label>ILB 2/Metropolitan Police Service reports</Label> <!-- Required -->
+  <ID>b5044f81-e7e6-45c6-9bfc-02ba9bf1ee6a</ID> <!-- Required -->
+  <ParentId>7db88a18-6e43-41e0-ada5-f402fd3e37da</ParentId> <!-- Optional -->
+</Folder>
 ```
+
+Precisely how each Path Segment is mapped to an Output `Folder` structure
+is mostly influenced by a `Directory` Element found in the
+external [Directories](xip-to-bia-v4-a.xslt#parameters)
+XML File ([see sample below](#sample-directories-XML-file)),
+which is set as a [Global XSLT Parameter](xip-to-bia-v4-a.xslt#parameters).
+
+#### Choosing the "Directory" Element to Map to a Folder Structure
+
+For a given Path Segment which the XSLT is processing, it looks up a
+`Directory` element in the Directories XML file by matching a `Directory/Label`
+to the "Current Path" of the Path Segment that's currently being processed.
+
+As an example, let's say the `WorkingPath` was "WO 95/16/2" (3 Path Segments)
+and we were currently processing the 2nd Segment "16", the "Current Path"
+of this Segment would be "WO 95/16".
+
+The XSLT would attempt to look for a `Directory` element in the Directories
+XML File with a `Label` equal to "WO 95/16".
+
+#### The Label Element of a Folder
+
+Once the Directory to map from has been chosen, the output `Label` element
+will be sourced from the `AlternateLabel` or `CuratedLabel` within the
+`Directory` element, if neither of them are in there, or if a `Directory`
+element is matched on, then the Label will simply be the name of the
+Path Segment we are currently processing, e.g. "16".
+
+| XPath (Within Directories XML)       | Preference |
+|--------------------------------------|------------|
+| `$Directory`/AlternateLabel          | 1          |
+| `$Directory`/CuratedLabel            | 2          |
+| The "Path Segment" we are processing | 3          |
+
+#### The ID Element of a Folder
+
+Once the Directory to map from has been chosen, the output `ID` element
+is sourced directly from the Directory Element's `ID` child.
+
+If no `Directory` was found for the "Current Path" then the XSLT will
+produce a blank `<ID />` element.
+
+#### The ParentID of a Folder
+
+Once the Directory to map from has been chosen, if the `Directory`
+element contains a `ParentID` element, then it will be mapped directly
+through from that.
+
+If the chosen `Directory` does not include a `ParentID` element, or
+no `Directory` element was found for the "Current Path", then no `ParentID`
+will be produced in the `Folder` structure.
 
 ### ClosureType
 ### ClosureCode
@@ -185,7 +220,6 @@ Segment, i.e. "`My`", "`Folder`" and "`Structure`".
 ### Sample Directories XML file
 
 ```XML
-<?xml version="1.0" encoding="UTF-8"?>
 <Directories xmlns="http://nationalarchives.gov.uk/dri/catalogue/api">
   <Directory>
     <Label>WO 95/16/2</Label>
@@ -193,9 +227,10 @@ Segment, i.e. "`My`", "`Folder`" and "`Structure`".
     <ParentID>7db88a18-6e43-41e0-ada5-f402fd3e37da</ParentID>
   </Directory>
   <Directory>
-    <Label>WO 95/39/2</Label>
-    <ID>4c1d07cb-f26e-437f-b348-625a3c8006d4</ID>
-    <ParentID>b5044f81-e7e6-45c6-9bfc-02ba9bf1ee6a</ParentID>
+    <Label>ILB 2/Metropolitan Police Service reports</Label>
+    <CuratedLabel>Better folder name</CuratedLabel>
+    <AlternateLabel>Alternate label</AlternateLabel>
+    <ID>7db88a18-6e43-41e0-ada5-f402fd3e37da</ID>
   </Directory>
   <!-- ... More Directory Elements ... -->
 </Directories>
