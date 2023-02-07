@@ -139,7 +139,7 @@ The Element `<WorkingPath>FCO 37/FS/92/P/026/105/FCO37-FSP026.105.92</WorkingPat
 contains a Path consisting of 7 Path Segments, namely
 "FCO 37", "FS", "92", "P", "026", "105" and "FCO37-FSP026.105.92"
 
-The XSLT will create a number of child `Folder` elements, within
+The XSLT will create a child `Folder` element within
 `DigitalFileDirectory` for each Path Segment.
 
 **IMPORTANT:** The XSLT maps across the `Folder` elements in reverse order,
