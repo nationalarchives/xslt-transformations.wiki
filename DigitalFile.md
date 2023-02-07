@@ -180,11 +180,12 @@ XML File with a `Label` equal to "WO 95/16".
 
 #### The Label Element of a Folder
 
-Once the Directory to map from has been chosen, the output `Label` element
+Once the `Directory` to map from has been chosen, the output `Label` element
 will be sourced from the `AlternateLabel` or `CuratedLabel` within the
-`Directory` element, if neither of them are in there, or if a `Directory`
-element is matched on, then the Label will simply be the name of the
-Path Segment we are currently processing, e.g. "16".
+`Directory` element, if neither of them are found, or if a `Directory`
+element is not found matching the "Current Path",
+then the `Label` will simply be the name of the Path Segment we are
+currently processing, e.g. "16".
 
 | XPath (Within Directories XML)       | Preference |
 |--------------------------------------|------------|
@@ -194,21 +195,21 @@ Path Segment we are currently processing, e.g. "16".
 
 #### The ID Element of a Folder
 
-Once the Directory to map from has been chosen, the output `ID` element
-is sourced directly from the Directory Element's `ID` child.
+Once the `Directory` to map from has been chosen, the output `ID` element
+is sourced directly from the `Directory` element's `ID` child.
 
 If no `Directory` was found for the "Current Path" then the XSLT will
 produce a blank `<ID />` element.
 
 #### The ParentID of a Folder
 
-Once the Directory to map from has been chosen, if the `Directory`
-element contains a `ParentID` element, then it will be mapped directly
-through from that.
+Once the `Directory` to map from has been chosen, if the `Directory`
+element contains a `ParentID` element, then this value will be mapped directly
+through to the output `Folder`.
 
 If the chosen `Directory` does not include a `ParentID` element, or
-no `Directory` element was found for the "Current Path", then no `ParentID`
-will be produced in the `Folder` structure.
+if no `Directory` element was found for the "Current Path", then
+no `ParentID` element will be produced in the `Folder` structure.
 
 ### ClosureType
 ### ClosureCode
