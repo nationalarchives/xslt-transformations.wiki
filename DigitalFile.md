@@ -123,7 +123,81 @@ This is sourced directly from `File/FormatInfo/FormatPUID`.
 The XSLT currently, does not produce this Element.
 
 ### DigitalFileDirectory
+
+The XSLT produces a `DigitalFileDirectory` element within
+each `DigitalFile`, with a `completePath` attribute.
+
+the `completePath` attribute is sourced directly from the
+`File/WorkingPath` element.
+
+`<WorkingPath>FCO 37/FS/92/P/026/105/FCO37-FSP026.105.92</WorkingPath>` =>
+`<DigitalFileDirectory completePath="FCO 37/FS/92/P/026/105/FCO37-FSP026.105.92"/>`
+
+#### Understanding WorkingPath and Path Segments
+
+The Element `<WorkingPath>FCO 37/FS/92/P/026/105/FCO37-FSP026.105.92</WorkingPath>`
+contains a Path consisting of 7 Path Segments, namely
+"FCO 37", "FS", "92", "P", "026", "105" and "FCO37-FSP026.105.92"
+
+The XSLT will create a number of child `Folder` elements, within
+`DigitalFileDirectory` for each Path Segment.
+
+Precisely how each `Folder` section is written and how a Path Segment
+maps to it can be affected by an
+external [Directories](xip-to-bia-v4-a.xslt#parameters)
+XML File, which is set as a
+[Global XSLT Parameter](xip-to-bia-v4-a.xslt#parameters).
+
+#### Folder Elements
+
+The XSLT will produce 
+
+The XSLT pays attention to the required
+"[directories](xip-to-bia-v4-a.xslt#parameters)" Global Parameter.
+
+If a `WorkingPath` value was "`My/Folder/Structure`", this would result in
+3 `Folder` elements to be produced, each Folder element representing a Path
+Segment, i.e. "`My`", "`Folder`" and "`Structure`".
+
+```XML
+<DigitalFileDirectory completePath="My/Folder/Structure">
+  <Folder>
+    <Label>Structure</Label>
+    <ID/>
+  </Folder>
+  <Folder>
+    <Label>Folder</Label>
+    <ID/>
+  </Folder>
+  <Folder>
+    <Label>My</Label>
+    <ID/>
+  </Folder>
+</DigitalFileDirectory>
+```
+
 ### ClosureType
 ### ClosureCode
 ### RecordOpeningDate
 ### ClosureStatus
+
+
+
+### Sample Directories XML file
+
+```XML
+<?xml version="1.0" encoding="UTF-8"?>
+<Directories xmlns="http://nationalarchives.gov.uk/dri/catalogue/api">
+  <Directory>
+    <Label>WO 95/16/2</Label>
+    <ID>4a10c7e5-c653-4e91-a390-939103a0cf78</ID>
+    <ParentID>7db88a18-6e43-41e0-ada5-f402fd3e37da</ParentID>
+  </Directory>
+  <Directory>
+    <Label>WO 95/39/2</Label>
+    <ID>4c1d07cb-f26e-437f-b348-625a3c8006d4</ID>
+    <ParentID>b5044f81-e7e6-45c6-9bfc-02ba9bf1ee6a</ParentID>
+  </Directory>
+  <!-- ... More Directory Elements ... -->
+</Directories>
+```
