@@ -144,7 +144,7 @@ The XSLT will create a child `Folder` element within
 
 **IMPORTANT:** The XSLT maps across the Path Segments in reverse order,
 so if we take the `WorkingPath` example above, "FCO37-FSP026.105.92" will be
-mapped to a `Folder` structure first, followed by "105", then "105" and so on.
+mapped to a `Folder` structure first, followed by "105", then "026" and so on.
 
 #### Folder Elements
 
