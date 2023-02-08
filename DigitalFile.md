@@ -212,11 +212,40 @@ if no `Directory` element was found for the "Current Path", then
 no `ParentID` element will be produced in the `Folder` structure.
 
 ### ClosureType
+
+The `ClosureType` element is sourced directly from the Associated Deliverable Unit's
+`c:closureType` value. This is the same logic/code for
+as [ClosureType](InformationAsset_ClosureType_Branch_A) in `InformationAsset`.
+
+```XPath
+$DeliverableUnit/Metadata/tna:metadata/c:closure/c:closureType
+```
+
 ### ClosureCode
+
+The `ClosureCode` element is sourced directly from the Associated Deliverable Unit's
+`c:closureCode` value. This is the same logic/code for
+as [ClosureCode](InformationAsset_ClosureCode_Branch_A) in `InformationAsset`.
+
+```XPath
+$DeliverableUnit/Metadata/tna:metadata/c:closure/c:closureCode
+```
+
 ### RecordOpeningDate
+
+The `RecordOpeningDate` element is built in exactly the same way
+as [RecordOpeningDate](InformationAsset_RecordOpeningDate_Branch_A) in
+`InformationAsset`, except that the `DeliverableUnit` which we are 
+pulling data from is the Associated Deliverable Unit of
+the `Manifestation` we are currently processing.
+
 ### ClosureStatus
 
-
+The `ClosureStatus` element is built in exactly the same way
+as [ClosureStatus](InformationAsset_ClosureStatus_Branch_A) in
+`InformationAsset`, except that the `DeliverableUnit` which we are pulling
+data from is the Associated Deliverable Unit of
+the `Manifestation` we are currently processing.
 
 ### Sample Directories XML file
 
