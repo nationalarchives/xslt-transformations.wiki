@@ -67,8 +67,36 @@ multiple `ClosureCriterion` blocks, e.g.
 ```
 
 ### SignedDate Element
+
+The `SignedDate` element value value is sourced directly from
+`DeliverableUnit/Metadata/tna:metadata/c:closure/c:exemptionAsserted`
+
 ### ReviewDate Element
+
+The `ReviewDate` element is always produced by the XSLT as a blank node, e.g.
+
+```XML
+<ReviewDate />
+```
+
 ### ReconsiderDueInDate Element
+
+The `ReconsiderDueInDate` element value value is sourced directly from
+`DeliverableUnit/Metadata/tna:metadata/c:closure/c:retentionReconsiderDate`
+
 ### Explanation Element
+
+The `Explanation` element is always produced by the XSLT as a blank node, e.g.
+
+```XML
+<Explanation />
+```
+
 ### ProcatTitle Element
 
+The `ProcatTitle` element is always produced by the XSLT with
+the hardcoded value "Exemption", e.g.
+
+```XML
+<ProcatTitle>Exemption</ProcatTitle>
+```
