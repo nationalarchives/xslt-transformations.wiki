@@ -52,6 +52,6 @@ The XSLT will produce a BIA Document (root node `BIA`).
 | From (XIP)      | Maps To (BIA)                        |
 |-----------------|--------------------------------------|
 | DeliverableUnit | [InformationAsset](InformationAsset) |
-| DeliverableUnit | AccessRegulation                     |
+| DeliverableUnit | [AccessRegulation](AccessRegulation) |
 | Manifestation   | [Replica](Replica)                   |
 

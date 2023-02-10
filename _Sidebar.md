@@ -56,7 +56,8 @@
       * [Tag Element](InformationAsset_Tag_Branch_A) (_N/P_)
     * [Built by xip-to-bia-v4-b.xslt (Branch B)](InformationAsset-via-B)
   * [Replica Elements](Replica)
-    * [DigitalFile Elements](DigitalFile) 
+    * [DigitalFile Elements](DigitalFile)
+  * [AccessRegulation Elements](AccessRegulation)
 * [Custom DataTypes](Custom-Datatypes)
 
 
