@@ -46,7 +46,7 @@ This XSLT includes 5 other XSLTs, directly or transitively
 
 The XSLT will produce a BIA Document (root node `BIA`).
 
-* `DeliverableUnit` elements map to [InformationAsset](InformationAsset) elements and sometimes also produce `AccessRegulation` elements.
+* `DeliverableUnit` elements map to [InformationAsset](InformationAsset) elements and also produce [AccessRegulation](AccessRegulation) elements if the Deliverable Unit's Document Closure Status is Closed.
 * `Manifestation` elements map to [Replica](Replica) elements, providing there are digital files.
 
 | From (XIP)      | Maps To (BIA)                        |

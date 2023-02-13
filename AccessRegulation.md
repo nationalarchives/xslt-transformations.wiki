@@ -13,6 +13,24 @@ source XIP `DeliverableUnit` element at `/XIP/DeliverableUnit`.
 &nbsp;&nbsp;&nbsp;&nbsp;[&lt;ProcatTitle /&gt;](#procattitle-element)<br/>
 &lt;/AccessRegulation&gt;<br/>
 
+### When is an AccessRegulation element produced?
+
+The XSLT will only produce an `AccessRegulation` element when the
+`DeliverableUnit`'s Document Closure Status is "CLOSED", i.e.
+
+```XML
+<DeliverableUnit status="same">
+  <Metadata schemaURI="http://nationalarchives.gov.uk/metadata/tna#">
+    <tna:metadata xmlns:tna="http://nationalarchives.gov.uk/metadata/tna#">
+      <closure xmlns="http://nationalarchives.gov.uk/dri/closure" 
+               resourceType="DeliverableUnit">
+        <documentClosureStatus>CLOSED</documentClosureStatus>
+      </closure>
+    </tna:metadata>
+  </Metadata>
+</DeliverableUnit>
+```
+
 ### RelatedToIA Element
 
 this is sourced directly from `DeliverableUnit/DeliverableUnitRef`
