@@ -16,6 +16,10 @@ source XIP `Manifestation` element at `/XIP/Manifestation`.
 &nbsp;&nbsp;&nbsp;&nbsp;&lt;/Folios&gt;<br/>
 &lt;/Replica&gt;<br/>
 
+## When is a Replica element produced?
+
+TODO
+
 ## Associated Deliverable Unit
 
 There is an associated `DeliverableUnit` element with the `Manifestion` we are
