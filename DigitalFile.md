@@ -3,19 +3,19 @@
 A `DigitalFile` element is mapped from an input XIP `File` element.
 
 &lt;DigitalFile&gt;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[&lt;DigitalFileName /&gt;](#digital-file-name)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[&lt;DigitalFileRef /&gt;](#digital-file-ref)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[&lt;DigitalFilePartNumber /&gt;](#digital-file-part-number)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[&lt;DigitalFileSize /&gt;](#digital-file-size)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[&lt;DigitalFileNumberOfPages /&gt;](#digital-file-number-of-pages)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[&lt;DigitalFileFormat /&gt;](#digital-file-format)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[&lt;DigitalFilePUID /&gt;](#digital-file-PUID)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[&lt;DigitalFileServerLocation /&gt;](#digital-file-server-location)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[&lt;DigitalFileDirectory /&gt;](#digital-file-directory)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[&lt;ClosureType /&gt;](#closure-type)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[&lt;ClosureCode /&gt;](#closure-code)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[&lt;RecordOpeningDate /&gt;](#record-opening-date)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[&lt;ClosureStatus /&gt;](#closure-status)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[&lt;DigitalFileName /&gt;](#digitalfilename)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[&lt;DigitalFileRef /&gt;](#digitalfileref)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[&lt;DigitalFilePartNumber /&gt;](#digitalfilepartnumber)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[&lt;DigitalFileSize /&gt;](#digitalfilesize)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[&lt;DigitalFileNumberOfPages /&gt;](#digitalfilenumberofpages)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[&lt;DigitalFileFormat /&gt;](#digitalfileformat)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[&lt;DigitalFilePUID /&gt;](#digitalfilepuid)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[&lt;DigitalFileServerLocation /&gt;](#digitalfileserverlocation)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[&lt;DigitalFileDirectory /&gt;](#digitalfiledirectory)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[&lt;ClosureType /&gt;](#closuretype)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[&lt;ClosureCode /&gt;](#closurecode)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[&lt;RecordOpeningDate /&gt;](#recordopeningdate)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[&lt;ClosureStatus /&gt;](#closurestatus)<br/>
 &lt;/DigitalFile&gt;<br/>
 
 
