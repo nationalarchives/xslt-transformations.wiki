@@ -4,13 +4,13 @@ The XSLT will create a `AccessRegulation` element based on a
 source XIP `DeliverableUnit` element at `/XIP/DeliverableUnit`.
 
 &lt;AccessRegulation&gt;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[&lt;RelatedToIA /&gt;](#RelatedToIA)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[&lt;ClosureCriterions /&gt;](#ClosureCriterions)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[&lt;SignedDate /&gt;](#SignedDate)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[&lt;ReviewDate /&gt;](#ReviewDate)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[&lt;ReconsiderDueInDate /&gt;](#ReconsiderDueInDate)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[&lt;Explanation /&gt;](#Explanation)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[&lt;ProcatTitle /&gt;](#ProcatTitle)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[&lt;RelatedToIA /&gt;](#relatedtoia-element)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[&lt;ClosureCriterions /&gt;](#closurecriterions-element)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[&lt;SignedDate /&gt;](#signeddate-element)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[&lt;ReviewDate /&gt;](#reviewdate-element)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[&lt;ReconsiderDueInDate /&gt;](#reconsiderdueindate-element)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[&lt;Explanation /&gt;](#explanation-element)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[&lt;ProcatTitle /&gt;](#procattitle-element)<br/>
 &lt;/AccessRegulation&gt;<br/>
 
 ### RelatedToIA Element
