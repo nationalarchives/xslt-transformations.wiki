@@ -21,7 +21,7 @@ A `DigitalFile` element is mapped from an input XIP `File` element.
 
 ### DigitalFileName
 
-The `DigitalFileName` element, is preferably sourced from the Associated Deliverable Unit's
+The `DigitalFileName` element, is preferably sourced from the [Associated Deliverable Unit](Replica#associated-deliverable-unit)'s
 `tna:curatedTitle` value. Failing that, the XSLT will look source the value from the `File`'s `FileName` element.
 
 | XPath                                                                                                                   | Preference   |
@@ -213,7 +213,7 @@ no `ParentID` element will be produced in the `Folder` structure.
 
 ### ClosureType
 
-The `ClosureType` element is sourced directly from the Associated Deliverable Unit's
+The `ClosureType` element is sourced directly from the [Associated Deliverable Unit](Replica#associated-deliverable-unit)'s
 `c:closureType` value. This is the same logic/code for
 as [ClosureType](InformationAsset_ClosureType_Branch_A) in `InformationAsset`.
 
@@ -223,7 +223,7 @@ $DeliverableUnit/Metadata/tna:metadata/c:closure/c:closureType
 
 ### ClosureCode
 
-The `ClosureCode` element is sourced directly from the Associated Deliverable Unit's
+The `ClosureCode` element is sourced directly from the [Associated Deliverable Unit](Replica#associated-deliverable-unit)'s
 `c:closureCode` value. This is the same logic/code for
 as [ClosureCode](InformationAsset_ClosureCode_Branch_A) in `InformationAsset`.
 
@@ -236,7 +236,7 @@ $DeliverableUnit/Metadata/tna:metadata/c:closure/c:closureCode
 The `RecordOpeningDate` element is built in exactly the same way
 as [RecordOpeningDate](InformationAsset_RecordOpeningDate_Branch_A) in
 `InformationAsset`, except that the `DeliverableUnit` which we are 
-pulling data from is the Associated Deliverable Unit of
+pulling data from is the [Associated Deliverable Unit](Replica#associated-deliverable-unit) of
 the `Manifestation` we are currently processing.
 
 ### ClosureStatus
@@ -244,7 +244,7 @@ the `Manifestation` we are currently processing.
 The `ClosureStatus` element is built in exactly the same way
 as [ClosureStatus](InformationAsset_ClosureStatus_Branch_A) in
 `InformationAsset`, except that the `DeliverableUnit` which we are pulling
-data from is the Associated Deliverable Unit of
+data from is the [Associated Deliverable Unit](Replica#associated-deliverable-unit) of
 the `Manifestation` we are currently processing.
 
 ### Sample Directories XML file
