@@ -51,7 +51,8 @@ For `$DeliverableUnit`, see the [Associated Deliverable Unit](#associated-delive
 
 ### FolioId Element
 
-TODO
+The value of `FolioId` will be exactly 
+the same value as the [RelatedToIA](#relatedtoia-element)
 
 ### Digital Files (Descendant of Folios Element).
 
