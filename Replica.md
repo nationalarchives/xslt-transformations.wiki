@@ -4,14 +4,14 @@ The XSLT will create a `Replica` element based on a
 source XIP `Manifestation` element at `/XIP/Manifestation`.
 
 &lt;Replica&gt;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[&lt;Id /&gt;](#Id)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[&lt;RelatedToIA /&gt;](#RelatedToIA)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[&lt;Id /&gt;](#id-element)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[&lt;RelatedToIA /&gt;](#relatedtoia-element)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&lt;Folios&gt;<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Folio&gt;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;FolioId /&gt;](#FolioId)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;DigitalFiles&gt;](#DigitalFiles)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;FolioId /&gt;](#folioid-element)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;DigitalFiles&gt;](#digitalfiles-element)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;!-- List of [DigitalFile](DigitalFile) Elements --&gt;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;/DigitalFiles&gt;](#DigitalFiles)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;/DigitalFiles&gt;](#digitalfiles-element)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/Folio&gt;<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&lt;/Folios&gt;<br/>
 &lt;/Replica&gt;<br/>
