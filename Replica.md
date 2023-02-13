@@ -9,14 +9,14 @@ source XIP `Manifestation` element at `/XIP/Manifestation`.
 &nbsp;&nbsp;&nbsp;&nbsp;&lt;Folios&gt;<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;Folio&gt;<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;FolioId /&gt;](#folioid-element)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;DigitalFiles&gt;](#digitalfiles-element)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;DigitalFiles&gt;](#digital-files-descendant-of-folios-element)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;!-- List of [DigitalFile](DigitalFile) Elements --&gt;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;/DigitalFiles&gt;](#digitalfiles-element)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[&lt;/DigitalFiles&gt;](#digital-files-descendant-of-folios-element)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/Folio&gt;<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&lt;/Folios&gt;<br/>
 &lt;/Replica&gt;<br/>
 
-## <a id="AssociatedDeliverableUnit"></a>Associated Deliverable Unit
+## Associated Deliverable Unit
 
 There is an associated `DeliverableUnit` element with the `Manifestion` we are
 processing.
@@ -24,9 +24,6 @@ processing.
 The XSLT chooses that by finding the `DeliverableUnit` element
 which happens to have a `DeliverableUnitRef` equal to the `DeliverableUnitRef`
 element found within the `Manifestation` element we are processing.
-
-```XML
-```
 
 ### <a id="Id"></a>Id Element
 
@@ -39,10 +36,10 @@ element, contained within the `Manifestation` element we are processing.
 </Manifestation>
 ```
 
-### <a id="RelatedToIA"></a>RelatedToIA Element
+### RelatedToIA Element
 
 When producing the `RelatedToIA` element, the XSLT takes the value from one of 3 places, either an `iaid` element, within
-the Cataloguing Metadata of the Associated Deliverable Unit, or from the `DeliverableUnitRef` in the `Manifestation` we are processing. 
+the Cataloguing Metadata of the [Associated Deliverable Unit](#associated-deliverable-unit), or from the `DeliverableUnitRef` in the `Manifestation` we are processing. 
 
 | XPath                                                                                                           | Preference |
 |-----------------------------------------------------------------------------------------------------------------|------------|
@@ -50,9 +47,13 @@ the Cataloguing Metadata of the Associated Deliverable Unit, or from the `Delive
 | `$DeliverableUnit`/Metadata/tna:metadata/rdf:RDF/tna:BornDigitalRecord/tna:cataloguing/tna:Cataloguing/tna:iaid | 2          |
 | Manifestation/DeliverableUnitRef                                                                                | 3          |
 
-For `$DeliverableUnit`, see the [Associated Deliverable Unit](#AssociatedDeliverableUnit) above.
+For `$DeliverableUnit`, see the [Associated Deliverable Unit](#associated-deliverable-unit) above.
 
-### <a id="DigitalFiles"></a> Digital Files (Descendant of Folios Element).
+### FolioId Element
+
+TODO
+
+### Digital Files (Descendant of Folios Element).
 
 For the given `Manifestation` element we are processing (producing a `Replica`),
 the XSLT **can** create a number of [DigitalFile](DigitalFile) elements,
@@ -85,4 +86,3 @@ to output [DigitalFile](DigitalFile) elements is outlined below:
   </Folios>
 </Replica>
 ```
-
