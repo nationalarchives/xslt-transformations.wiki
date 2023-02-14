@@ -18,7 +18,11 @@ source XIP `Manifestation` element at `/XIP/Manifestation`.
 
 ## When is a Replica element produced?
 
-TODO
+A `Replica` element will be produced when there is 
+at least one source `/XIP/Files/File` element which
+[passes the criteria](#digital-files-descendant-of-folios-element)
+detailed below, resulting in an output
+[DigitalFile](DigitalFile) element.
 
 ## Associated Deliverable Unit
 
