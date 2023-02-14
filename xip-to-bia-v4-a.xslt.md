@@ -3,8 +3,6 @@
 This document covers the `xip-to-bia-v4-a.xslt`, how it works
 from a high level as well as more detailed information.
 
-This is a document is currently a **WORK IN PROGRESS**.
-
 ## High Level View
 
 * This XSLT converts XIP documents into BIA documents
