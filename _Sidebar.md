@@ -58,6 +58,7 @@
   * [Replica Elements](Replica)
     * [DigitalFile Elements](DigitalFile)
   * [AccessRegulation Elements](AccessRegulation)
+* [bia_add_fields_for_redacted.xslt](bia_add_fields_for_redacted.xslt)
 * [Custom DataTypes](Custom-Datatypes)
 
 
