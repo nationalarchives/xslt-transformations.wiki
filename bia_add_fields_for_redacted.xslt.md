@@ -47,21 +47,114 @@ OR a "**Redacted Record**" which is a
 suffixed by an underscore and a number, i.e.
 "32b2e92c-c935-4e04-94d1-b6f6828ebfa7<strong>_1</strong>".
 
-| Condition                                                                                               | Result Update                 |
-|---------------------------------------------------------------------------------------------------------|-------------------------------|
-| If `IAID` is a "Redacted Record" **AND** `RelatedMaterial` contains some content                        | See [Scenario 1](#scenario-1) |
-| If `IAID` is a "Redacted Record" **AND** `RelatedMaterial` contains NO content or doesn't exist         | See [Scenario 2](#scenario-2) |
-| If `IAID` is **NOT** a "Redacted Record" **AND** `RelatedMaterial` contains some content                | See [Scenario 3](#scenario-3) |
-| If `IAID` is **NOT** a "Redacted Record" **AND** `RelatedMaterial` contains NO content or doesn't exist | See [Scenario 4](#scenario-4) |
+An `InformationAsset` which has an `IAID` that is a
+plain [UUID](https://en.wikipedia.org/wiki/Universally_unique_identifier)
+_has_ "**Related Redacted Records**" if there are other
+`InformationAsset`'s elsewhere within the `BIA` document 
+which are "**Redacted Records**" sharing the same UUID.
+
+For instance, if This `InformationAsset`'s `IAID` 
+value is "32b2e92c-c935-4e04-94d1-b6f6828ebfa7", but there is
+another `InformationAsset` within this BIA document with an `IAID`
+value of "32b2e92c-c935-4e04-94d1-b6f6828ebfa7<strong>_1</strong>"
+then this `InformationAsset` _has_ "**Related Redacted Records**".
+
+| Condition                                                                                                                                                             | Result Update                 |
+|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------|
+| If `IAID` is a "Redacted Record" **AND** `RelatedMaterials` contains some content                                                                                     | See [Scenario 1](#scenario-1) |
+| If `IAID` is a "Redacted Record" **AND** `RelatedMaterials` contains NO content or doesn't exist                                                                      | See [Scenario 2](#scenario-2) |
+| If `IAID` is **NOT** a "Redacted Record" _but this `InformationAsset` has_ "Related Redacted Records" **AND** `RelatedMaterials` contains some content                | See [Scenario 3](#scenario-3) |
+| If `IAID` is **NOT** a "Redacted Record" _but this `InformationAsset` has_ "Related Redacted Records" **AND** `RelatedMaterials` contains NO content or doesn't exist | See [Scenario 4](#scenario-4) |
 
 ### Scenario 1
 
-TODO `Related`
-NOTE: This could be reduced down to 2 Scenarios
+A `RelatedMaterials` element already exists within the `InformationAsset` we are processing.
+
+* The XSLT **adds** an additional `RelatedMaterial` element within the existing `RelatedMaterials` block
+* The additional `RelatedMaterial` element has a `Description` and an `IAID` element
+* See [Scenario 1 Logic](#scenario-1-logic) for details on how the new `RelatedMaterial` element is created  
+
+```XML
+<InformationAsset>
+
+  <IAID>32b2e92c-c935-4e04-94d1-b6f6828ebfa7_1</IAID>
+  <ClosureType>F</ClosureType>
+
+  <RelatedMaterials>
+    
+    <!-- Existing RelatedMaterial -->
+    <RelatedMaterial>
+      <Description>Existing content, perhaps taken from a tna:relatedMaterial or dc:relation in a XIP document.</Description>
+    </RelatedMaterial>
+
+    <!-- NEW, Added RelatedMaterial -->
+    <RelatedMaterial>
+      <Description>This is a redacted record. The full record is retained. To make a Freedom of Information request for the full record contact the creating department.</Description>
+      <IAID>32b2e92c-c935-4e04-94d1-b6f6828ebfa7</IAID> <!-- Notice: does NOT have _1 suffix -->
+    </RelatedMaterial>
+  </RelatedMaterials>
+
+</InformationAsset>
+```
+
+#### Scenario 1 Logic
+
+##### Description Element
+
+* If the `InformationAsset/ClosureType` has the value "`F`", then the `Description` element will be exactly "This is a redacted record. The full record is retained. To make a Freedom of Information request for the full record contact the creating department."
+* Otherwise, the `Description` element will have the value "This is a redacted record. To make a Freedom of Information request for the full record go to"
+
+##### IAID Element
+
+The `IAID` element value will be a plain UUID and is taken from the existing `InformationAsset/IAID`, without any suffix/number, where the Redacted Record information is stripped out.
 
 ### Scenario 2
 
+A `RelatedMaterials` element Does Not Exist or has No Content at all, within the `InformationAsset` we are processing.
+
+* The XSLT **adds** a `RelatedMaterials` element into the `InformationAsset`
+* It creates one `RelatedMaterial` element child, with a `Description` and an `IAID` element
+* See [Scenario 2 Logic](#scenario-2-logic) for details on how the new `RelatedMaterial` element is created
+
+```XML
+<InformationAsset>
+
+  <IAID>32b2e92c-c935-4e04-94d1-b6f6828ebfa7_1</IAID>
+  <ClosureType>F</ClosureType>
+
+  <RelatedMaterials> <!-- BRAND NEW RelatedMaterials Block -->
+    <RelatedMaterial>
+      <Description>This is a redacted record. The full record is retained. To make a Freedom of Information request for the full record contact the creating department.</Description>
+      <IAID>32b2e92c-c935-4e04-94d1-b6f6828ebfa7</IAID> <!-- Notice: does NOT have _1 suffix -->
+    </RelatedMaterial>
+  </RelatedMaterials>
+
+</InformationAsset>
+```
+
+#### Scenario 2 Logic
+
+##### Description Element
+
+* If the `InformationAsset/ClosureType` has the value "`F`", then the `Description` element will be exactly "This is a redacted record. The full record is retained. To make a Freedom of Information request for the full record contact the creating department."
+* Otherwise, the `Description` element will have the value "This is a redacted record. To make a Freedom of Information request for the full record go to"
+
+##### IAID Element
+
+The `IAID` element value will be a plain UUID and is taken from the existing `InformationAsset/IAID`, without any suffix/number, where the Redacted Record information is stripped out.
+
+##### Description Element
+
+* If the `InformationAsset/ClosureType` has the value "`F`", then the `Description` element will be exactly "This is a redacted record. The full record is retained. To make a Freedom of Information request for the full record contact the creating department."
+* Otherwise, the `Description` element will have the value "This is a redacted record. To make a Freedom of Information request for the full record go to"
+
+##### IAID Element
+
+The `IAID` element value will be a plain UUID and is taken from the existing `InformationAsset/IAID`, without any suffix/number, where the Redacted Record information is stripped out.
+
 ### Scenario 3
+
+
 
 ### Scenario 4
 
