@@ -185,7 +185,7 @@ within the `InformationAsset` we are processing.
 
     <!-- NEW, Added RelatedMaterial -->
     <RelatedMaterial>
-      <Description>To see a closed redacted version of this record go to</Description>
+      <Description>To see an open redacted version of this record go to</Description>
       <IAID>32b2e92c-c935-4e04-94d1-b6f6828ebfa7_2</IAID>
     </RelatedMaterial>
   </RelatedMaterials>
@@ -217,4 +217,59 @@ current one we are processing `$RelatedInformationAsset`.
 The `IAID` element value is sourced directly from `$RelatedInformationAsset/IAID`.
 
 ### Scenario 4
+
+The XSLT is processing an `InformationAsset` which is **NOT** a "Redacted Record",
+but this `InformationAsset` does have "Related Redacted Records".
+
+A `RelatedMaterials` element DOES NOT already exist
+within the `InformationAsset` we are processing, or contains no content
+at all.
+
+* The XSLT **creates** and adds a new `RelatedMaterial` to the `InformationAsset` we are processing.
+  * The XSLT also adds `RelatedMaterial` element(**s**) within this `RelatedMaterials` block
+* The new `RelatedMaterial` element(**s**) have a `Description` and an `IAID` element
+* See [Scenario 4 Logic](#scenario-4-logic) for details on how the `RelatedMaterial` element(**s**) are created
+
+```XML
+<InformationAsset>
+
+  <IAID>32b2e92c-c935-4e04-94d1-b6f6828ebfa7</IAID>
+  <ClosureType>F</ClosureType>
+    
+  <!-- NEW, RelatedMaterials block, previously did not exist -->
+  <RelatedMaterials>
+    <RelatedMaterial>
+      <Description>To see a closed redacted version of this record go to</Description>
+      <IAID>32b2e92c-c935-4e04-94d1-b6f6828ebfa7_1</IAID>
+    </RelatedMaterial>
+    <RelatedMaterial>
+      <Description>To see an open redacted version of this record go to</Description>
+      <IAID>32b2e92c-c935-4e04-94d1-b6f6828ebfa7_2</IAID>
+    </RelatedMaterial>
+  </RelatedMaterials>
+
+</InformationAsset>
+```
+
+#### Scenario 4 Logic
+
+The XSLT iterates through the "Related Redacted Records" associated with
+this `InformationAsset`.
+
+Each "Related Redacted Record" is also an `InformationAsset`, in itself.
+
+For each "Related Redacted Record" the XSLT iterates through, it will create
+a `RelatedMaterial` element into the `RelatedMaterials` block.
+
+As we iterate through these "Related Redacted Record", let's call the
+current one we are processing `$RelatedInformationAsset`.
+
+##### Description Element
+
+* If `$RelatedInformationAsset/ClosureType` has the value "`F`", then the `Description` element will be exactly "To see a closed redacted version of this record go to"
+* Otherwise, the `Description` element will have the value "To see an open redacted version of this record go to"
+
+##### IAID Element
+
+The `IAID` element value is sourced directly from `$RelatedInformationAsset/IAID`.
 
