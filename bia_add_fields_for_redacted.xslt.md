@@ -59,12 +59,12 @@ another `InformationAsset` within this BIA document with an `IAID`
 value of "32b2e92c-c935-4e04-94d1-b6f6828ebfa7<strong>_1</strong>"
 then this `InformationAsset` _has_ "**Related Redacted Records**".
 
-| Condition                                                                                                                                                             | Result Update                 |
-|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------|
-| If `IAID` is a "Redacted Record" **AND** `RelatedMaterials` contains some content                                                                                     | See [Scenario 1](#scenario-1) |
-| If `IAID` is a "Redacted Record" **AND** `RelatedMaterials` contains NO content or doesn't exist                                                                      | See [Scenario 2](#scenario-2) |
-| If `IAID` is **NOT** a "Redacted Record" _but this `InformationAsset` has_ "Related Redacted Records" **AND** `RelatedMaterials` contains some content                | See [Scenario 3](#scenario-3) |
-| If `IAID` is **NOT** a "Redacted Record" _but this `InformationAsset` has_ "Related Redacted Records" **AND** `RelatedMaterials` contains NO content or doesn't exist | See [Scenario 4](#scenario-4) |
+| Condition                                                                                                                                                                   | Result Update                 |
+|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------|
+| If `IAID` is a "Redacted Record" **AND**`RelatedMaterials` contains some content                                                                                            | See [Scenario 1](#scenario-1) |
+| If `IAID` is a "Redacted Record" **AND** `RelatedMaterials` contains NO content or doesn't exist                                                                            | See [Scenario 2](#scenario-2) |
+| If `IAID` is **NOT** a "Redacted Record"<br/>**AND** this `InformationAsset` has "Related Redacted Records"<br/>**AND** `RelatedMaterials` contains some content            | See [Scenario 3](#scenario-3) |
+| If `IAID` is **NOT** a "Redacted Record"<br/>**AND** this `InformationAsset` has "Related Redacted Records"<br/>**AND** `RelatedMaterials` contains NO content or doesn't exist | See [Scenario 4](#scenario-4) |
 
 ### Scenario 1
 
@@ -154,8 +154,67 @@ The `IAID` element value will be a plain UUID and is taken from the existing `In
 
 ### Scenario 3
 
+The XSLT is processing an `InformationAsset` which is **NOT** a "Redacted Record",
+but this `InformationAsset` does have "Related Redacted Records".
 
+A `RelatedMaterials` element already exists
+within the `InformationAsset` we are processing.
+
+* The XSLT **adds** additional `RelatedMaterial` element(**s**) within the existing `RelatedMaterials` block
+* The additional `RelatedMaterial` element(**s**) have a `Description` and an `IAID` element
+* See [Scenario 3 Logic](#scenario-3-logic) for details on how the new `RelatedMaterial` element(**s**) are created
+
+```XML
+<InformationAsset>
+
+  <IAID>32b2e92c-c935-4e04-94d1-b6f6828ebfa7</IAID>
+  <ClosureType>F</ClosureType>
+
+  <RelatedMaterials>
+   
+    <!-- Existing RelatedMaterial -->
+    <RelatedMaterial>
+      <Description>Existing content, perhaps taken from a tna:relatedMaterial or dc:relation in a XIP document.</Description>
+    </RelatedMaterial>
+
+    <!-- NEW, Added RelatedMaterial -->
+    <RelatedMaterial>
+      <Description>To see a closed redacted version of this record go to</Description>
+      <IAID>32b2e92c-c935-4e04-94d1-b6f6828ebfa7_1</IAID>
+    </RelatedMaterial>
+
+    <!-- NEW, Added RelatedMaterial -->
+    <RelatedMaterial>
+      <Description>To see a closed redacted version of this record go to</Description>
+      <IAID>32b2e92c-c935-4e04-94d1-b6f6828ebfa7_2</IAID>
+    </RelatedMaterial>
+  </RelatedMaterials>
+
+</InformationAsset>
+```
+
+#### Scenario 3 Logic
+
+The XSLT iterates through the "Related Redacted Records" associated with
+this `InformationAsset`.
+
+Each "Related Redacted Record" is also an `InformationAsset`, in itself.
+
+For each "Related Redacted Record" the XSLT iterates through, it will **add**
+an additional `RelatedMaterial` element into the existing `RelatedMaterials`
+block.
+
+As we iterate through these "Related Redacted Record", let's call the
+current one we are processing `$RelatedInformationAsset`.
+
+##### Description Element
+
+* If `$RelatedInformationAsset/ClosureType` has the value "`F`", then the `Description` element will be exactly "To see a closed redacted version of this record go to"
+* Otherwise, the `Description` element will have the value "To see an open redacted version of this record go to"
+
+##### IAID Element
+
+The `IAID` element value is sourced directly from `$RelatedInformationAsset/IAID`.
 
 ### Scenario 4
-
 
