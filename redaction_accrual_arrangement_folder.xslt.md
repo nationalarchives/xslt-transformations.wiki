@@ -29,9 +29,47 @@ all values across 2 XPaths, namely
 
 ### ManifestationFile Path
 
+Any `Manifestation` which has a
+`DeliverableUnitRef` ending with a `_$NUMBER`,
+i.e. "`987bf7ed-69e0-4058-ac59-b307ac3bb838_2`"
+will have it's `ManifestationFile/Path` updated
+to be of the **original** `Path` found in
+another `Manifestation` which contains the
+same UUID, but doesn't end with a `_$NUMBER`.
 
+Consider the following Sample XML Snippet, where the
+first `Manifestation` is Updated by the XSLT.
+
+```XML
+<DeliverableUnits>
+
+  <!-- This Manifestation will have it's ManifestationFile Path
+       Updated, because it's DeliverableUnitRef
+       ends with "_$NUMBER" -->  
+  <Manifestation>
+    <DeliverableUnitRef>987bf7ed-69e0-4058-ac59-b307ac3bb838_2</DeliverableUnitRef> <!-- Ends in _$NUMBER -->
+    <ManifestationFile>
+      <!-- Following Path will be UPDATED to /path/to/original-file.txt -->
+      <Path>/different/path/to/another-file.txt</Path>
+    </ManifestationFile>
+  </Manifestation>
+
+  <!-- This Manifestation does not get updated, because
+       DeliverableUnitRef does not end with _$NUMBER -->
+  <Manifestation>
+    <DeliverableUnitRef>987bf7ed-69e0-4058-ac59-b307ac3bb838</DeliverableUnitRef>
+    <ManifestationFile>
+      <!-- Updated Path above is taken from this Path -->
+      <Path>/path/to/original-file.txt</Path>
+    </ManifestationFile>
+  </Manifestation>
+
+</DeliverableUnits>
+```
 
 ### File WorkingPath
+
+
 
 ## 2. External File movements, executed by the XSLT
 
