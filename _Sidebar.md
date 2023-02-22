@@ -59,6 +59,7 @@
     * [DigitalFile Elements](DigitalFile)
   * [AccessRegulation Elements](AccessRegulation)
 * [bia_add_fields_for_redacted.xslt](bia_add_fields_for_redacted.xslt)
+* [redaction_accrual_arrangement_folder.xslt](redaction_accrual_arrangement_folder.xslt)
 * [Custom DataTypes](Custom-Datatypes)
 
 
