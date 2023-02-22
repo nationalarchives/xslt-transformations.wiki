@@ -35,8 +35,8 @@ i.e. "`987bf7ed-69e0-4058-ac59-b307ac3bb838_2`"
 will have it's `ManifestationFile/Path` updated
 to have the same `Path` as the **original**,
 which can be found in another `Manifestation`
-which contains the same UUID, but doesn't end
-with a `_$NUMBER`.
+which shares the same `DeliverableUnitRef` UUID,
+but doesn't end with a `_$NUMBER`.
 
 Consider the following Sample XML Snippet, where the
 first `Manifestation` is Updated by the XSLT.
