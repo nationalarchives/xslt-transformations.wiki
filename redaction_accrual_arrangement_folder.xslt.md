@@ -38,11 +38,11 @@ which can be found in another `Manifestation`
 which shares the same `DeliverableUnitRef` UUID,
 but doesn't end with a `_$NUMBER`.
 
-Consider the following Sample XML Snippet, where the
-first `Manifestation` is Updated by the XSLT.
+Consider the following Sample `DeliverableUnits` XML Snippet from a `XIP`
+XML document, where the first `Manifestation` is Updated by the XSLT.
 
 ```XML
-<DeliverableUnits>
+<DeliverableUnits xmlns="http://www.tessella.com/XIP/v4">
 
   <!-- This Manifestation will have it's ManifestationFile Path
        Updated, because it's DeliverableUnitRef
@@ -70,7 +70,18 @@ first `Manifestation` is Updated by the XSLT.
 
 ### File WorkingPath
 
+1. The XSLT updates the `/XIP/Files/File/WorkingPath` value
+2. The XSLT "Moves a file" on the computer which is running the XSLT
 
+```XML
+<Files>
+  <File>
+    <FileRef>6779ff71-46ab-486a-a47b-1f8d22de0402</FileRef>
+    <FileName>Record1_R2.pdf</FileName>
+    <WorkingPath>RED 1</WorkingPath>
+  </File>
+</Files>
+```
 
 ## 2. External File movements, executed by the XSLT
 
