@@ -3,7 +3,7 @@
 This document covers the `redaction_accrual_arrangement_folder.xslt`, how it works
 from a high level as well as more detailed information.
 
-**Document Status: ** This page is a work in progress
+**Document Status:** This page is a work in progress
 
 ## High Level View
 
@@ -19,6 +19,16 @@ from a high level as well as more detailed information.
 | Result Document | XIP Document       |
 | Parameters      | 2 Parameters       |
 
+## XSLT Global Parameters
+
+Neither parameters are **required** to be set by the XSLT, as both are given defaults.
+
+| Name              | Type                                           | Description                                                              | 
+|-------------------|------------------------------------------------|--------------------------------------------------------------------------|
+| production        | Boolean (Default: "`true`")                    | If "true", the XSLT performs "File Move" operations, otherwise a dry-run | 
+| content-base-path | String (Default: "`/home/ihoyle/arrangement`") | The XSLT uses this as a base directory to move files within              |
+
+
 ## 1. Changes to the XIP document, made by the XSLT
 
 The XSLT has the potential to update
@@ -27,7 +37,7 @@ all values across 2 XPaths, namely
 * `/XIP/Files/File/WorkingPath`
 * `/XIP/DeliverableUnits/Manifestation/ManifestationFile/Path`
 
-### ManifestationFile Path
+### Update 1 - ManifestationFile Path
 
 Any `Manifestation` which has a
 `DeliverableUnitRef` ending with a `_$NUMBER`,
@@ -68,20 +78,94 @@ XML document, where the first `Manifestation` is Updated by the XSLT.
 </DeliverableUnits>
 ```
 
-### File WorkingPath
+### Update 2 - File WorkingPath
+
+This section will only be executed by the XSLT,
+providing
 
 1. The XSLT updates the `/XIP/Files/File/WorkingPath` value
 2. The XSLT "Moves a file" on the computer which is running the XSLT
 
 ```XML
-<Files>
-  <File>
-    <FileRef>6779ff71-46ab-486a-a47b-1f8d22de0402</FileRef>
-    <FileName>Record1_R2.pdf</FileName>
-    <WorkingPath>RED 1</WorkingPath>
-  </File>
-</Files>
+<XIP xmlns="http://www.tessella.com/XIP/v4">
+  <DeliverableUnits>
+    <Manifestation>
+      <ManifestationFile>
+        <FileRef>6779ff71-46ab-486a-a47b-1f8d22de0402_1</FileRef>
+      </ManifestationFile>
+    </Manifestation>
+  </DeliverableUnits>
+
+  <Files>
+    <File>
+      <FileRef>6779ff71-46ab-486a-a47b-1f8d22de0402_1</FileRef>
+      <FileName>Record1_R2.pdf</FileName>
+      <WorkingPath>RED 1</WorkingPath>
+    </File>
+  </Files>
+
+</XIP>
 ```
+
+### Update Logic
+
+There is some in-depth logic involved in navigating around
+the XIP XML document and paths, to perform an Update to
+the XML document and move a file on the local file system,
+which is as follows:
+
+1. The XSLT iterates through all `/XIP/File` element blocks.
+   For all subsequent steps, our focus is on an
+   Individual `File` element we are processing. 
+
+2. Let's call the `FileRef` element value `$FileRef`.
+
+3. Find a `/XIP/DeliverableUnits/Manifestation` element,
+   which has a `ManifestationFile/FileRef` value equal
+   to `$FileRef`, let's refer to this `Manifestation` 
+   element as `$duManifestation`.
+   
+4. If `$duManifestation` (a `Manifestation` element)
+   has a `DeliverableUnitRef` element which contains
+   a "`_`" (e.g. "`6779ff71-46ab-486a-a47b-1f8d22de0402_1`",
+   then we continue to step 5, otherwise there will
+   be no update to this `File` block and no files
+   will be moved on disk based on this `File` block.
+
+5. Let us state that `$originalDuRef` is a Text
+   String containing the Original (Non-Redacted) UUID 
+   from `$duMaifestation/DeliverableUnitRef` (see step 4).
+   i.e. if `$duMaifestation/DeliverableUnitRef` was
+   "`6779ff71-46ab-486a-a47b-1f8d22de0402_1`" then
+  `$originalDuRef` would be
+   "`6779ff71-46ab-486a-a47b-1f8d22de0402`".
+
+6. Look through all `/XIP/DeliverableUnits/Manifestation` elements,
+   trying to find a particular `Manifestation` which has
+   a `DeliverableUnitRef` value equal to `$originalDuRef`,
+   let us call this `Manifestation` element `$originalManifestation`.
+
+7. Inside the `$originalManifestation` (a `Manifestation`),
+   let us call it's `ManifestationFile/FileRef` value
+   `$originalFileRef`.
+
+8. Look through all `/XIP/File` elements,
+   trying to find a particular `File` which has a
+   `FileRef` value equal to `$originalFileRef`.
+   If we find a match, let's refer to the
+   `WorkingFile` value within that matched `File`
+   as `$originalWorkingPath`.
+   
+
+
+If the [production](#xslt-global-parameters) is set
+to "false", the XSLT will not perform any file moves,
+yet still update the XML document.
+   
+
+9. `$originalFileRef` = `$originalManifestation/ManifestationFile/FileRef`
+
+7. `$originalWorkingPath`
 
 ## 2. External File movements, executed by the XSLT
 
