@@ -78,13 +78,10 @@ XML document, where the first `Manifestation` is Updated by the XSLT.
 </DeliverableUnits>
 ```
 
-### Update 2 - File WorkingPath
-
-This section will only be executed by the XSLT,
-providing
+### Update 2 - File WorkingPath (and Optionally File Move)
 
 1. The XSLT updates the `/XIP/Files/File/WorkingPath` value
-2. The XSLT "Moves a file" on the computer which is running the XSLT
+2. The XSLT "Moves a file" on the computer which is running the XSLT providing the [production](#xslt-global-parameters) parameter is set to "true".
 
 ```XML
 <XIP xmlns="http://www.tessella.com/XIP/v4">
@@ -153,12 +150,12 @@ which is as follows:
    trying to find a particular `File` which has a
    `FileRef` value equal to `$originalFileRef`.
    If we find a match, let's refer to the
-   `WorkingFile` value within that matched `File`
+   `WorkingPath` value within that matched `File`
    as `$originalWorkingPath`.
 
 9. Providing the [production](#xslt-global-parameters) global
    XSLT parameter is set to "`true`", the XSLT will now
-   attempt to Move a file from **"Move From Path"**
+   attempt to move a single file from **"Move From Path"**
    to **"Move To Path"**. Exactly what these 2
    Paths are is detailed below in steps 10 and 11.
 
@@ -182,8 +179,13 @@ which is as follows:
     `"/"` **+**<br/>
     `FileName` (_from this_ `File`)
 
-## 2. External File movements, executed by the XSLT
-
+12. Finally, the `WorkingPath` of the `File` we are
+    processing is updated to have
+    the value `$originalWorkingPath` (_from step 8_),
+    regardless of whether
+    [content-base-path](#xslt-global-parameters) is
+    set to "`true`" or not.
+    
 **TECHNICAL NOTE:** The XSLT makes use of a
 custom TNA Java/Scala function
 called "move-file" which must be
