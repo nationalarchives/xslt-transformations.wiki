@@ -155,17 +155,32 @@ which is as follows:
    If we find a match, let's refer to the
    `WorkingFile` value within that matched `File`
    as `$originalWorkingPath`.
-   
 
+9. Providing the [production](#xslt-global-parameters) global
+   XSLT parameter is set to "`true`", the XSLT will now
+   attempt to Move a file from **"Move From Path"**
+   to **"Move To Path"**. Exactly what these 2
+   Paths are is detailed below in steps 10 and 11.
 
-If the [production](#xslt-global-parameters) is set
-to "false", the XSLT will not perform any file moves,
-yet still update the XML document.
-   
+   Both of the two full paths are **prefixed** with the
+   value found in the [content-base-path](#xslt-global-parameters)
+   XSLT parameter, followed by "`/content/`".
 
-9. `$originalFileRef` = `$originalManifestation/ManifestationFile/FileRef`
+10. Remembering that we are still processing a `File` element, 
+    the full **"Move From Path"** will be:<br/>
+    [content-base-path](#xslt-global-parameters) (_Global XSLT Parameter_) **+**<br/>
+    `"/content/"` **+**<br/>
+    `WorkingPath` (_from this_ `File`) **+**<br/>
+    `"/"` **+**<br/>
+    `FileName` (from this `File`)
 
-7. `$originalWorkingPath`
+11. Remembering that we are still processing a `File` element,
+    the full **"Move To Path"** will be:<br/>
+    [content-base-path](#xslt-global-parameters) (_Global XSLT Parameter_) **+**<br/>
+    `"/content/"` **+**<br/>
+    `$originalWorkingPath` (_see step 8_) **+**<br/>
+    `"/"` **+**<br/>
+    `FileName` (_from this_ `File`)
 
 ## 2. External File movements, executed by the XSLT
 
