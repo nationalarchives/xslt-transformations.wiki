@@ -3,12 +3,10 @@
 This document covers the `redaction_accrual_arrangement_folder.xslt`, how it works
 from a high level as well as more detailed information.
 
-**Document Status:** This page is a work in progress
-
 ## High Level View
 
-* This XSLT is able to Move files on disk from one directory to another
 * This XSLT makes minor changes to XIP documents, reflecting the moved files
+* This XSLT can move files on disk from one directory to another
 
 ## Transform Info
 
@@ -29,7 +27,7 @@ Neither parameters are **required** to be set by the XSLT, as both are given def
 | content-base-path | String (Default: "`/home/ihoyle/arrangement`") | The XSLT uses this as a base directory to move files within              |
 
 
-## 1. Changes to the XIP document, made by the XSLT
+## Changes to the XIP document, made by the XSLT
 
 The XSLT has the potential to update
 all values across 2 XPaths, namely
@@ -80,7 +78,7 @@ XML document, where the first `Manifestation` is Updated by the XSLT.
 
 ### Update 2 - File WorkingPath (and Optionally File Move)
 
-1. The XSLT updates the `/XIP/Files/File/WorkingPath` value
+1. The XSLT may update the `/XIP/Files/File/WorkingPath` value
 2. The XSLT "Moves a file" on the computer which is running the XSLT providing the [production](#xslt-global-parameters) parameter is set to "true".
 
 ```XML
@@ -104,7 +102,7 @@ XML document, where the first `Manifestation` is Updated by the XSLT.
 </XIP>
 ```
 
-### Update Logic
+#### Update Logic
 
 There is some in-depth logic involved in navigating around
 the XIP XML document and paths, to perform an Update to
@@ -178,7 +176,7 @@ which is as follows:
     `$originalWorkingPath` (_see step 8_) **+**<br/>
     `"/"` **+**<br/>
     `FileName` (_from this_ `File`)
-
+    
 12. Finally, the `WorkingPath` of the `File` we are
     processing is updated to have
     the value `$originalWorkingPath` (_from step 8_),
