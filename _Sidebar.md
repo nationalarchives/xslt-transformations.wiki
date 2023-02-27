@@ -60,7 +60,7 @@
   * [AccessRegulation Elements](AccessRegulation)
 * [bia_add_fields_for_redacted.xslt](bia_add_fields_for_redacted.xslt)
 * [redaction_accrual_arrangement_folder.xslt](redaction_accrual_arrangement_folder.xslt)
+* [add-born-digital-metadata-to-sip_v2.2.xslt](add-born-digital-metadata-to-sip_v2.2.xslt)
 * [Custom DataTypes](Custom-Datatypes)
-
 
 **N/P = Not Produced**
