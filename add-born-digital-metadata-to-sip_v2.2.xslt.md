@@ -58,9 +58,9 @@ first `DeliverableUnit`'s Catalogue Reference, i.e.
 The "CSV File Substitution Path", is created by taking the
 first `identifier` found within the Metadata CSV/XML
 (i.e. from the first row) and combining it with
-a portion of the [Part Id][#part-id].
+a portion of the [Part Id](#part-id).
 
-* Let's say the [Part Id][#part-id] was "NXYZ1Y19HS001/ITEM_55"
+* Let's say the [Part Id](#part-id) was "NXYZ1Y19HS001/ITEM_55"
 * And that the first `identifier`found in Metadata CSV/XML was "file:/work/NXYZ1Y19HS001/ITEM_55/content/"
 * The "CSV File Substitution Path" would then be "file:/work/NXYZ1Y19HS001/"
 
