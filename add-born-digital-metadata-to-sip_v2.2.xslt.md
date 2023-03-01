@@ -3,6 +3,8 @@
 This document covers the `add-born-digital-metadata-to-sip_v2.2.xslt`,
 how it works from a high level as well as more detailed information.
 
+**DOCUMENT STATUS:** This document is a WORK IN PROGRESS.
+
 ## High Level View
 
 This transform takes an existing XIP document and enriches it with
@@ -40,11 +42,38 @@ File ([metadata-csv-xml-path](#global-xslt-parameters)).
 | cs-part-schemas-uri             | Path to a "Schemas" XML file, see ["cs-part-schemas-uri" Sample XML Structure](#cs-part-schemas-uri-sample-xml-structure) for an example.<br/><br/>**NOTE:** Perhaps Obsolete? Despite being a required parameter, this variable does not appear to be referenced anywhere for this XSLT | YES       |
 | cs-series-uri                   | Path to a "Series" XML file, see ["cs-series-uri" Sample XML Structure](#cs-series-uri-sample-xml-structure) for an example.<br/><br/>**NOTE:** When creating a metadata and it's RDF/XML element, this is used for populating the Dublin Core Creator property, only.                   | YES       |
 
-### Update Logic
+## Terms
 
-#### XIP Root Element Update
+### Part Id
 
-The XSLT adds the following namespaces to the root `XIP` element.
+The "Part Id", is taken from the
+first `DeliverableUnit`'s Catalogue Reference, i.e.
+
+```XPath
+/XIP/DeliverableUnits/DeliverableUnit[1]/CatalogueReference
+```
+
+### CSV File Substitution Path
+
+The "CSV File Substitution Path", is created by taking the
+first `identifier` found within the Metadata CSV/XML
+(i.e. from the first row) and combining it with
+a portion of the [Part Id][#part-id].
+
+* Let's say the [Part Id][#part-id] was "NXYZ1Y19HS001/ITEM_55"
+* And that the first `identifier`found in Metadata CSV/XML was "file:/work/NXYZ1Y19HS001/ITEM_55/content/"
+* The "CSV File Substitution Path" would then be "file:/work/NXYZ1Y19HS001/"
+
+## Understanding the Metadata/CSV File
+
+
+
+
+## Update Logic
+
+### XIP Root Element Update
+
+The XSLT **adds** the following namespaces to the root `XIP` element.
 
 | prefix  | namespace                                    |
 |---------|----------------------------------------------|
@@ -53,6 +82,14 @@ The XSLT adds the following namespaces to the root `XIP` element.
 | rdfs    | http://www.w3.org/2000/01/rdf-schema#        |
 | tna     | http://nationalarchives.gov.uk/metadata/tna# |
 | xs      | http://www.w3.org/2001/XMLSchema             |
+
+### Finding the Metadata CSV Row for a DeliverableUnit
+
+There may be an associated CSV Row in the Metadata/CSV file for a `DeliverableUnit`, however
+to find/determine this particular row involves some logic.
+
+
+
 
 ### cs-part-schemas-uri Sample XML Structure
 
