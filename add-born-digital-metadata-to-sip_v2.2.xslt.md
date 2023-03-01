@@ -40,6 +40,20 @@ File ([metadata-csv-xml-path](#global-xslt-parameters)).
 | cs-part-schemas-uri             | Path to a "Schemas" XML file, see ["cs-part-schemas-uri" Sample XML Structure](#cs-part-schemas-uri-sample-xml-structure) for an example.<br/><br/>**NOTE:** Perhaps Obsolete? Despite being a required parameter, this variable does not appear to be referenced anywhere for this XSLT | YES       |
 | cs-series-uri                   | Path to a "Series" XML file, see ["cs-series-uri" Sample XML Structure](#cs-series-uri-sample-xml-structure) for an example.<br/><br/>**NOTE:** When creating a metadata and it's RDF/XML element, this is used for populating the Dublin Core Creator property, only.                   | YES       |
 
+### Update Logic
+
+#### XIP Root Element Update
+
+The XSLT adds the following namespaces to the root `XIP` element.
+
+| prefix  | namespace                                    |
+|---------|----------------------------------------------|
+| dcterms | http://purl.org/dc/terms/                    |
+| rdf     | http://www.w3.org/1999/02/22-rdf-syntax-ns#  |
+| rdfs    | http://www.w3.org/2000/01/rdf-schema#        |
+| tna     | http://nationalarchives.gov.uk/metadata/tna# |
+| xs      | http://www.w3.org/2001/XMLSchema             |
+
 ### cs-part-schemas-uri Sample XML Structure
 
 ```XML
