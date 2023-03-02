@@ -42,7 +42,7 @@ File ([metadata-csv-xml-path](#global-xslt-parameters)).
 | cs-part-schemas-uri             | Path to a "Schemas" XML file, see ["cs-part-schemas-uri" Sample XML Structure](#cs-part-schemas-uri-sample-xml-structure) for an example.<br/><br/>**NOTE:** Perhaps Obsolete? Despite being a required parameter, this variable does not appear to be referenced anywhere for this XSLT | YES       |
 | cs-series-uri                   | Path to a "Series" XML file, see ["cs-series-uri" Sample XML Structure](#cs-series-uri-sample-xml-structure) for an example.<br/><br/>**NOTE:** When creating a metadata and it's RDF/XML element, this is used for populating the Dublin Core Creator property, only.                   | YES       |
 
-## Terms
+## Global Terms
 
 ### Part Id
 
@@ -53,16 +53,80 @@ first `DeliverableUnit`'s Catalogue Reference, i.e.
 /XIP/DeliverableUnits/DeliverableUnit[1]/CatalogueReference
 ```
 
-### CSV File Substitution Path
+## Updating the DeliverableUnit
 
-The "CSV File Substitution Path", is created by taking the
+The following is logic regarding how the XSLT performs
+and update/enhancement to each `DeliverableUnit`.
+
+### Terms
+
+#### Deliverable Unit Title Path
+
+The XSLT creates a "**Deliverable Unit Title Path**", which is
+a URI encoded path showing where a `DeliverableUnit`
+sits and its position from its Ancestors.
+
+* The "Deliverable Unit Title Path" consists of multiple Path Segments
+* Each Path Segment represents a `DeliverableUnit` (1:1).
+* Each Path Segment is sourced from the `DeliverableUnit`'s `Title` value.
+* The XSLT recursively finds other parent Path Segments via
+  the `ParentRef` value of the current
+  `DeliverableUnit`and attempts to find another `DeliverableUnit` with a
+  `DeliverableUnitRef` equal to this "ParentRef".
+* Path Segments are separated by spaces
+* The full "Deliverable Unit Title Path" is Encoded/Escaped for a URI, (i.e. a Space "` `" is converted into "`%20`".
+
+**An Example**
+
+* The Following XML Snippet below would produce a Full Path of "**A B C**"
+* However, because "Deliverable Unit Title Path" is Escaped/Encoded for a URI, the final value would be "`A%20B%20C`".
+
+```XML
+<DeliverableUnits>
+  <DeliverableUnit>
+    <Title>B</Title>
+    <DeliverableUnitRef>19465569-9886-46bd-bac0-5b51bcb7405d</DeliverableUnitRef>
+    <ParentRef>3a6d2c3c-2bb8-417c-9e8e-f6bb61e5c703</ParentRef>
+  </DeliverableUnit>
+  <DeliverableUnit>
+    <Title>C</Title>
+    <DeliverableUnitRef>7ec583c9-2b45-4d84-ba40-9ff41659f1a8</DeliverableUnitRef>
+    <ParentRef>19465569-9886-46bd-bac0-5b51bcb7405d</ParentRef>
+  </DeliverableUnit>
+  <DeliverableUnit>
+    <Title>A</Title>
+    <DeliverableUnitRef>3a6d2c3c-2bb8-417c-9e8e-f6bb61e5c703</DeliverableUnitRef>
+  </DeliverableUnit>
+</DeliverableUnits>
+```
+
+#### CSV File Substitution Path
+
+The "**CSV File Substitution Path**", is created by taking the
 first `identifier` found within the Metadata CSV/XML
 (i.e. from the first row) and combining it with
 a portion of the [Part Id](#part-id).
 
+The XSLT essentially tries to create the shortest filesystem path,
+which only includes the first portion of the [Part Id](#part-id).
+
 * Let's say the [Part Id](#part-id) was "NXYZ1Y19HS001/ITEM_55"
 * And that the first `identifier`found in Metadata CSV/XML was "file:/work/NXYZ1Y19HS001/ITEM_55/content/"
 * The "CSV File Substitution Path" would then be "file:/work/NXYZ1Y19HS001/"
+
+#### CSV Row Identifier
+
+The "**CSV Row Identifier**" combines
+the [CSV File Substitution Path](#csv-file-substitution-path)
+and the
+
+concat(
+$csv-file-substitution-path,
+if(not(ends-with($csv-file-substitution-path,'/'))) then '/' else(),
+$file-path,
+if($is-folder) then '/' else()
+)
+
 
 ## Understanding the Metadata/CSV File
 
