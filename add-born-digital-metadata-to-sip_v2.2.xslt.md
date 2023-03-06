@@ -63,8 +63,8 @@ and update/enhancement to each `DeliverableUnit`.
 #### Deliverable Unit Title Path
 
 The XSLT creates a "**Deliverable Unit Title Path**", which is
-a URI encoded path showing where a `DeliverableUnit`
-sits and its position from its Ancestors.
+a path showing where a `DeliverableUnit` sits and its relationship
+to its Ancestors.
 
 * The "Deliverable Unit Title Path" consists of multiple Path Segments
 * Each Path Segment represents a `DeliverableUnit` (1:1).
@@ -73,13 +73,12 @@ sits and its position from its Ancestors.
   the `ParentRef` value of the current
   `DeliverableUnit`and attempts to find another `DeliverableUnit` with a
   `DeliverableUnitRef` equal to this "ParentRef".
-* Path Segments are separated by spaces
-* The full "Deliverable Unit Title Path" is Encoded/Escaped for a URI, (i.e. a Space "` `" is converted into "`%20`".
+* Path Segments are separated by spaces "` `"
+* Path Segments are Encoded/Escaped for a URI.
 
 **An Example**
 
 * The Following XML Snippet below would produce a Full Path of "**A B C**"
-* However, because "Deliverable Unit Title Path" is Escaped/Encoded for a URI, the final value would be "`A%20B%20C`".
 
 ```XML
 <DeliverableUnits>
@@ -99,6 +98,41 @@ sits and its position from its Ancestors.
   </DeliverableUnit>
 </DeliverableUnits>
 ```
+
+#### File Path
+
+The "**File Path**" of a `DeliverableUnit` takes the
+[Deliverable Unit Title Path](#deliverable-unit-title-path) and
+separates all of it's Path Segments by a forward slash "/", so the example
+above producing "**A B C**" would become "**A/B/C**"
+
+#### DeliverableUnit - File or Folder?
+
+The XSLT determines if a `DeliverableUnit` is a **File** or a **Folder** by
+going through a step of steps, which are detailed below.
+
+* If the `DeliverableUnit` does not contain a `ParentRef` element,
+  then the `DeliverableUnit` is considered to be a **Folder**.
+
+_TODO: Inspect closely, (XSLT is quite intricate)_
+
+* Find the total count of all `/XIP/Manifestation` elements which,
+
+  1. Have a `DeliverableUnitRef` value equal to the
+     `DeliverableUnitRef` of the current `DeliverableUnit`,
+  2. Have a `ManifestationFile`
+  
+
+* Take the `DeliverableUnitRef` value within this `DeliverableUnit`
+  and find out how many `/XIP/Manifestation` elements there are
+  which happen to have the exact same `DeliverableUnitRef` value.
+  
+
+| Condition                                                   | Determination |
+|-------------------------------------------------------------|---------------|
+|  | **FOLDER**    |
+|                                                             |               |
+
 
 #### CSV File Substitution Path
 
