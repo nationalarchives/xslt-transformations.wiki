@@ -113,28 +113,17 @@ going through a step of steps, which are detailed below.
 
 * If the `DeliverableUnit` does not contain a `ParentRef` element,
   then the `DeliverableUnit` is considered to be a **Folder**.
+* Search through all `/XIP/Manifestation` elements which,
+have a `DeliverableUnitRef` value equal to the
+`DeliverableUnitRef` of this `DeliverableUnit`
+  * If the **first** `Manifestation` element found **DOES
+NOT** contain a `ManifestationFile` child element, then
+the `DeliverableUnit` is considered to be a **Folder**
+  * otherwise if the first `Manifestation` element found
+**DOES** contain one or more `ManifestationFile` child elements,
+then the `DeliverableUnit` is considered to be a **File**.
 
-_TODO: Inspect closely, (XSLT is quite intricate)_
-
-* Find the total count of all `/XIP/Manifestation` elements which,
-
-  1. Have a `DeliverableUnitRef` value equal to the
-     `DeliverableUnitRef` of the current `DeliverableUnit`,
-  2. Have a `ManifestationFile`
-  
-
-* Take the `DeliverableUnitRef` value within this `DeliverableUnit`
-  and find out how many `/XIP/Manifestation` elements there are
-  which happen to have the exact same `DeliverableUnitRef` value.
-  
-
-| Condition                                                   | Determination |
-|-------------------------------------------------------------|---------------|
-|  | **FOLDER**    |
-|                                                             |               |
-
-
-#### CSV File Substitution Path
+### CSV File Substitution Path
 
 The "**CSV File Substitution Path**", is created by taking the
 first `identifier` found within the Metadata CSV/XML
@@ -145,22 +134,21 @@ The XSLT essentially tries to create the shortest filesystem path,
 which only includes the first portion of the [Part Id](#part-id).
 
 * Let's say the [Part Id](#part-id) was "NXYZ1Y19HS001/ITEM_55"
-* And that the first `identifier`found in Metadata CSV/XML was "file:/work/NXYZ1Y19HS001/ITEM_55/content/"
+* And that the first `identifier` found in Metadata CSV/XML was "file:/work/NXYZ1Y19HS001/ITEM_55/content/"
 * The "CSV File Substitution Path" would then be "file:/work/NXYZ1Y19HS001/"
 
 #### CSV Row Identifier
 
 The "**CSV Row Identifier**" combines
 the [CSV File Substitution Path](#csv-file-substitution-path)
-and the
+and the [File Path](#file-path) together, i.e.
 
-concat(
-$csv-file-substitution-path,
-if(not(ends-with($csv-file-substitution-path,'/'))) then '/' else(),
-$file-path,
-if($is-folder) then '/' else()
-)
+[CSV File Substitution Path](#csv-file-substitution-path) **+** **"/"** **+** 
+[File Path](#file-path)
 
+Also, if the `DeliverableUnit` is
+[considered to be a Folder](#deliverableunit-file-or-folder), the Path above
+would be suffixed with an additional forward slash **"/"**.
 
 ## Understanding the Metadata/CSV File
 
