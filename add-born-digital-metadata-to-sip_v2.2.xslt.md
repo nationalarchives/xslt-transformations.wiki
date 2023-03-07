@@ -150,6 +150,44 @@ Also, if the `DeliverableUnit` is
 [considered to be a Folder](#deliverableunit-file-or-folder), the Path above
 would be suffixed with an additional forward slash **"/"**.
 
+### Selecting the CSV Row
+
+The XSLT selects the "**CSV Row**" for the
+`DeliverableUnit` by matching
+the [CSV Row Identifier](#csv-row-identifier) text string
+against a row's "**identifier**" value.
+
+```XML
+<rows>
+  <row>
+    <elem name="identifier">file:/path/FOLDER1Y19HS001/PACKAGE_1/content/dir1/d1f1.tif</elem>
+    <elem name="checksum">c0411a20ba9129118c062e88d8de50b214d17d56</elem>
+    <elem name="file_name_translation_language">welsh</elem>
+   </row>
+  <!-- ... more rows ... -->
+</rows>
+```
+
+### Selecting the Redacted CSV Row
+
+The XSLT also selects a "**Redacted CSV Row**" for
+the `DeliverableUnit` by matching
+the [CSV Row Identifier](#csv-row-identifier) text string
+against either:
+
+1. A row's "**original_identifier**" value, OR failing that --
+2. A row's "**retained_record_identifier**" value
+
+### The UnRedacted version identifier "String"
+
+The XSLT finds an "**Unredacted Version Identifier**"
+(Original) by navigating to the
+selected [CSV Row](#selecting-the-csv-row)
+and selecting either:
+
+1. The "**original_identifier**" value from the row if it has content, or failing that
+2. The "**retained_record_identifier**" value from the row
+
 ## Understanding the Metadata/CSV File
 
 
