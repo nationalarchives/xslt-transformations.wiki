@@ -188,11 +188,6 @@ and selecting either:
 1. The "**original_identifier**" value from the row if it has content, or failing that
 2. The "**retained_record_identifier**" value from the row
 
-## Understanding the Metadata/CSV File
-
-
-
-
 ## Update Logic
 
 ### XIP Root Element Update
@@ -207,13 +202,24 @@ The XSLT **adds** the following namespaces to the root `XIP` element.
 | tna     | http://nationalarchives.gov.uk/metadata/tna# |
 | xs      | http://www.w3.org/2001/XMLSchema             |
 
-### Finding the Metadata CSV Row for a DeliverableUnit
+### Deleting DeliverableUnits
 
-There may be an associated CSV Row in the Metadata/CSV file for a `DeliverableUnit`, however
-to find/determine this particular row involves some logic.
+The XSLT **can delete** `DeliverableUnit` elements.
+
+1. The XSLT attempts to find
+   an [Unredacted version identifier string](#the-unredacted-version-identifier-string)
+2. The XSLT then searches for any other CSV row which
+   has an "**identifier**" value equal to
+   this [identifier string](#the-unredacted-version-identifier-string)
+3. If the XSLT **does** find a matching CSV row, it will
+   delete the `DeliverableUnit` element we are processing
+   and the `DeliverableUnit` will not be produced in the result.
+
+### Adding Digital File RDF Metadata
 
 
 
+### Adding Born Digital Record RDF Metadata
 
 ### cs-part-schemas-uri Sample XML Structure
 
