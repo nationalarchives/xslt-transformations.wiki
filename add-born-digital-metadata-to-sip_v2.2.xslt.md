@@ -215,11 +215,89 @@ The XSLT **can delete** `DeliverableUnit` elements.
    delete the `DeliverableUnit` element we are processing
    and the `DeliverableUnit` will not be produced in the result.
 
-### Adding Digital File RDF Metadata
+### Adding Metadata to the DeliverableUnit
+
+The XSLT adds a `Metadata` element to the `DeliverableUnit`,
+assuming that no `Metadata` element existed there before.
+
+**Note**: The "ead" namespace is hardcoded to "urn:isbn:1-931666-22-9".
+
+```XML
+<Metadata xmlns="http://www.tessella.com/XIP/v4"
+          schemaURI="http://nationalarchives.gov.uk/metadata/tna#">
+
+  <tna:metadata xmlns:tna="http://nationalarchives.gov.uk/metadata/tna#"
+                xmlns:dcterms="http://purl.org/dc/terms/"
+                xmlns:ead="urn:isbn:1-931666-22-9"
+                xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+      <!-- Either tna:BornDigitalRecord or tna:DigitalFolder -->
+    </rdf:RDF>
+  </tna:metadata>
+
+</Metadata>
+```
+
+The XSLT creates a
+`tna:BornDigitalRecord` or `tna:DigitalFolder` 
+element within the `rdf:RDF` depending on whether
+the `DeliverableUnit` is considered to
+be a [File](#metadata-when-the-deliverableUnit-is-a-file)
+or a [Folder](#metadata-when-the-deliverableUnit-is-a-folder).
+
+Other than the difference of the containing element,
+the actual RDF content inserted within that appears
+to be largely the same regardless of whether the
+`DeliverableUnit` is a File or a Folder.
+
+#### Metadata when the DeliverableUnit is a Folder
+
+When the `DeliverableUnit` is considered to
+be a [Folder](#deliverableunit-file-or-folder),
+the XSLT will populate RDF metadata within
+a `tna:DigitalFolder`.
+
+```XML
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:tna="http://nationalarchives.gov.uk/metadata/tna#">
+  <tna:DigitalFolder>
+    <!-- metadata fields -->
+  </tna:DigitalFolder>
+</rdf:RDF>
+```
+
+#### Metadata when the DeliverableUnit is a File
+
+When the `DeliverableUnit` is considered to
+be a [File](#deliverableunit-file-or-folder),
+the XSLT will populate RDF metadata within
+a `tna:BornDigitalRecord`.
+
+```XML
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:tna="http://nationalarchives.gov.uk/metadata/tna#">
+  <tna:BornDigitalRecord>
+    <!-- metadata fields -->
+  </tna:BornDigitalRecord>
+</rdf:RDF>
+```
 
 
+### Observations and Notes
 
-### Adding Born Digital Record RDF Metadata
+#### XSLT relies on SecurityTag element
+
+At the moment of writing this document, The XSLT **assumes**
+the `SecurityTag` element is present in a source XIP
+document.
+
+If the `SecurityTag` was not present in a source
+`DeliverableUnit`, then the very first element of the
+output `DeliverableUnit` would be a `Metadata` element
+and all prior elements to that wouldn't be copied across.
+
+The `SecurityTag` element is not a mandatory element
+according to the XIP XML Schema.
 
 ### cs-part-schemas-uri Sample XML Structure
 
