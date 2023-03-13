@@ -220,6 +220,21 @@ The XSLT **can delete** `DeliverableUnit` elements.
 The XSLT adds a `Metadata` element to the `DeliverableUnit`,
 assuming that no `Metadata` element existed there before.
 
+The XSLT will also only add a `Metadata` elements
+to the `DeliverableUnit`'s in the Content Folder
+only, or put another way, only `DeliverableUnit`'s
+which have a [File Path](#file-path)
+which include "/content" and without the `CatalogueReference`.
+
+Some valid examples, for reference:
+
+```
+TEST_1/content/dir1
+TEST_1/content
+TEST_1/content/dir2/d2f1.tif
+TEST_1/content/dir2/d2f2.mp4
+```
+
 **Note**: The "ead" namespace is hardcoded to "urn:isbn:1-931666-22-9".
 
 ```XML
@@ -281,6 +296,56 @@ a `tna:BornDigitalRecord`.
   </tna:BornDigitalRecord>
 </rdf:RDF>
 ```
+
+#### Writing the cataloguing content
+
+Whether the XSLT is writing to a
+`tna:BornDigitalRecord` or a `tna:DigitalFolder`,
+the process of writing `tna:cataloguing` is the same.
+
+The XSLT will produce a `tna:cataloguing` element
+child inside the parent `tna:BornDigitalRecord` or
+`tna:DigitalFolder` element and then also
+create a `tna:Cataloguing` element inside that, i.e.
+
+```XML
+<tna:BornDigitalRecord>
+  <tna:cataloguing>
+    <tna:Cataloguing>
+      <!-- RDF/XML content -->
+    </tna:Cataloguing>
+  </tna:cataloguing>
+</tna:BornDigitalRecord>
+```
+
+The XSLT will then produce a number of RDF/XML
+triples, pulling in some data from the original XIP
+document and some
+from the [Selected CSV Row](#selecting-the-csv-row)
+
+| RDF/XML Output Field       | Source                                     | Source                                                                                                                                                                                 | Alterations                                                                                                                                                              |
+|----------------------------|--------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| tna:collectionIdentifier   | XIP                                        | /XIP/Collections/Collection/CollectionCode                                                                                                                                             | None                                                                                                                                                                     | 
+| tna:batchIdentifier        | DeliverableUnit                            | CatalogueReference                                                                                                                                                                     | Strips everything after the first "/",<br/>so "a/b/c/d" becomes into "a".                                                                                                |
+| tna:departmentIdentifier   | DeliverableUnit                            | CatalogueReference                                                                                                                                                                     | 1. Strips everything before first "/", so "a/b_suffix/c/d" becomes "b_suffix/c/d"<br/>2. Strips everything after the first "_", So "b_suffix/c/d" becomes "b".           |
+| tna:seriesIdentifier       | DeliverableUnit                            | CatalogueReference                                                                                                                                                                     | 1. Strips everything before first "/", so "a/b_suffix/c/d" becomes "b_suffix/c/d"<br/>2. Strips everything before the first "_", So "b_suffix/c/d" becomes "suffix/c/d". |
+| tna:iaid                   | [Selected CSV Row](#selecting-the-csv-row) | "iaid" column                                                                                                                                                                          | None                                                                                                                                                                     |
+| tna:parentIdentifier       | DeliverableUnit                            | ParentRef                                                                                                                                                                              | None                                                                                                                                                                     |
+| dcterms:title (Tag 1)      | [Selected CSV Row](#selecting-the-csv-row) | Preferably "file_name" column or if that's empty, "title" column.<br/>Additionally an `@xml:lang` attribute will be added, sourced from the "file_name_language" column, if it exists. | None                                                                                                                                                                     |
+| dcterms:title (Tag 2)      | [Selected CSV Row](#selecting-the-csv-row) | "file_name_translation" column. <br/>Additionally an `@xml:lang` attribute will be added, sourced from the "file_name_translation_language" column, if it exists.                      | None                                                                                                                                                                     |
+|                            |                                            |                                                                                                                                                                                        |                                                                                                                                                                          |
+|                            |                                            |                                                                                                                                                                                        |                                                                                                                                                                          |
+|                            |                                            |                                                                                                                                                                                        |                                                                                                                                                                          |
+|                            |                                            |                                                                                                                                                                                        |                                                                                                                                                                          |
+|                            |                                            |                                                                                                                                                                                        |                                                                                                                                                                          |
+|                            |                                            |                                                                                                                                                                                        |                                                                                                                                                                          |
+|                            |                                            |                                                                                                                                                                                        |                                                                                                                                                                          |
+|                            |                                            |                                                                                                                                                                                        |                                                                                                                                                                          |
+|                            |                                            |                                                                                                                                                                                        |                                                                                                                                                                          |
+|                            |                                            |                                                                                                                                                                                        |                                                                                                                                                                          |
+
+
+
 
 
 ### Observations and Notes
