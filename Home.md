@@ -1,4 +1,4 @@
-# XSLTs Documentation
+# Ingest XSLTs Documentation
 
 Welcome to the Ingest XSLT documentation Wiki.
 
