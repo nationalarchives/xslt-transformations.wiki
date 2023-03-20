@@ -335,6 +335,7 @@ from the [Selected CSV Row](#selecting-the-csv-row)
 | dcterms:title (Tag 2)                     | [Selected CSV Row](#selecting-the-csv-row) | "file_name_translation" column. <br/>Additionally an `@xml:lang` attribute will be added, sourced from the "file_name_translation_language" column, if it exists.                                                                                                                                  | None                                                                                                                                                                     |
 | dcterms:description                       | [Selected CSV Row](#selecting-the-csv-row) | "description" column                                                                                                                                                                                                                                                                               | None                                                                                                                                                                     |
 | dcterms:creator                           | [Series XML File](#global-xslt-parameters) | creatingBody inside a [Series XML File](#global-xslt-parameters).<br/>**IMPORTANT**: The exact [Series XML File](#global-xslt-parameters) chosen can be dynamically selected on a `DeliverableUnit` by `DeliverableUnit` basis, see [dcterms:creator Source Detail](#dctermscreator-source-detail) | None                                                                                                                                                                     |
+| dcterms:coverage                          | [Series XML File](#global-xslt-parameters) | See [dcterms:coverage Source Detail](#dctermscoverage-source-detail)                                                                                                                                                                                                                               | See [dcterms:coverage Source Detail](#dctermscoverage-source-detail)                                                                                                     |
 | tna:curatedTitle                          | [Selected CSV Row](#selecting-the-csv-row) | "curated_title" column                                                                                                                                                                                                                                                                             | None                                                                                                                                                                     |
 | tna:physicalCondition                     | [Selected CSV Row](#selecting-the-csv-row) | "physical_condition" column                                                                                                                                                                                                                                                                        | None                                                                                                                                                                     |
 | tna:internalGovernmentDepartment          | [Selected CSV Row](#selecting-the-csv-row) | "department" column                                                                                                                                                                                                                                                                                | None                                                                                                                                                                     |
@@ -423,6 +424,58 @@ If the [cs-series-uri](#global-xslt-parameters) parameter does NOT
 contain a "`{part-id}`" string, then the Series XML file will not
 be dynamic on a DeliverableUnit by DeliverableUnit basis and will
 always feed from the same Series XML file.
+
+##### dcterms:coverage Source Detail
+
+The `dcterms:coverage` element will contain either:
+
+1. A `tna:CoveringDates` element, with `tna:startDate` and
+   `tna:endDate` child elements, Or
+2. A `tna:dateRange` element.
+
+###### tna:CoveringDates
+
+```XML
+<dcterms:coverage>
+  <tna:CoveringDates>
+    <tna:startDate>2001-01-01</tna:startDate> <!-- CSV source_date = 2001-01-01 --> 
+    <tna:endDate>2014-05-22</tna:endDate> <!-- CSV end_date = 2014-05-22 -->
+  </tna:CoveringDates>
+</dcterms:coverage>
+```
+
+* If the "start_date" **and** "end_date" columns are present
+  in the [Selected CSV Row](#selecting-the-csv-row), the XSLT
+  produce both `tna:startDate` and `tna:endDate` child elements,
+  pulling the respective values through from the CSV file.
+* If the "start_date" column does not exist in 
+  the [Selected CSV Row](#selecting-the-csv-row), but an
+  "end_date" column does have a value, both
+  `tna:startDate` and `tna:endDate` elements will be produced
+  but will both have the same value, taken from the "end_date" column.
+  
+###### tna:dateRange
+
+```XML
+<dcterms:coverage>
+  <!-- text pulled directly through, unaltered -->
+  <tna:dateRange>2001-01-01 - 2002-01-01</tna:dateRange>
+</dcterms:coverage>
+```
+
+* If the "date_range" column is present and has a value in
+  the [Selected CSV Row](#selecting-the-csv-row), the XSLT
+  will produce a `tna:dateRange` child element,
+  pulling the value directly through from the CSV file.
+
+###### The possibility of both
+
+If both ("start_date" / "end_date") columns exist
+within the [Selected CSV Row](#selecting-the-csv-row)
+**as-well as** the "date_range" column, then two
+`dcterms:coverage` elements will be produced, one containing
+a `tna:CoveringDates` element and the other containing a
+`tna:dateRange`.
 
 ##### tna:legalStatus Source Detail
 
