@@ -342,7 +342,9 @@ from the [Selected CSV Row](#selecting-the-csv-row)
 | tna:formerReferenceDepartment (Tag 1)     | [Selected CSV Row](#selecting-the-csv-row) | "former_reference_department" column                                                                                                                                                                                                                                                               | None                                                                                                                                                                     |
 | tna:formerReferenceDepartment (Tag 2)     | [Selected CSV Row](#selecting-the-csv-row) | "former_ref_department" column                                                                                                                                                                                                                                                                     | None                                                                                                                                                                     |
 | tna:formerReferenceTNA                    | [Selected CSV Row](#selecting-the-csv-row) | "former_reference_TNA" column                                                                                                                                                                                                                                                                      | None                                                                                                                                                                     |
+| tna:archivistNote                         | [Selected CSV Row](#selecting-the-csv-row) | See [tna:archivistNote Source Detail](#tnaarchivistnote-source-detail)                                                                                                                                                                                                                             | None                                                                                                                                                                     |
 | dcterms:language                          | [Selected CSV Row](#selecting-the-csv-row) | "language" column                                                                                                                                                                                                                                                                                  | None                                                                                                                                                                     |
+| dcterms:rights                            | [Selected CSV Row](#selecting-the-csv-row) | See [dcterms:rights Source Detail](#dctermsrights-source-detail)                                                                                                                                                                                                                                   | Produces a RDF resource. See [dcterms:rights Source Detail](#dctermsrights-source-detail)                                                                                |
 | tna:legalStatus                           | [Selected CSV Row](#selecting-the-csv-row) | "legal_status" column                                                                                                                                                                                                                                                                              | Produces a RDF resource. See [tna:legalStatus Source Detail](#tnalegalstatus-source-detail)                                                                              |
 | tna:heldBy                                | [Selected CSV Row](#selecting-the-csv-row) | "held_by" column                                                                                                                                                                                                                                                                                   | If the "held_by" column is empty, the XSLT will hardcode the value to "The National Archives, Kew"                                                                       |
 | tna:note                                  | [Selected CSV Row](#selecting-the-csv-row) | "note" column                                                                                                                                                                                                                                                                                      | None                                                                                                                                                                     |
@@ -395,9 +397,6 @@ from the [Selected CSV Row](#selecting-the-csv-row)
 |                                           |                                            |                                                                                                                                                                                                                                                                                                    |                                                                                                                                                                          |
 |                                           |                                            |                                                                                                                                                                                                                                                                                                    |                                                                                                                                                                          |
 
-
-* **TODO:** dcterms:coverage/tna:CoveringDates[tna:startDate|tna:endDate] 
-* **TODO:** tna:archivistNote/tna:ArchivistNote[tna:archivistNoteInfo|tna:archivistNoteDate]
 * **TODO:** dcterms:rights
 * **TODO:** "selects" (case_id, case_name, case_summary_id, etc)
 
@@ -476,6 +475,65 @@ within the [Selected CSV Row](#selecting-the-csv-row)
 `dcterms:coverage` elements will be produced, one containing
 a `tna:CoveringDates` element and the other containing a
 `tna:dateRange`.
+
+##### dcterms:rights Source Detail
+
+The XSLT can produce numerous `dcterms:rights` property URIs, e.g.
+
+```XML
+<dcterms:rights rdf:resource="http://datagov.nationalarchives.gov.uk/resource/Crown_copyright"/>
+```
+
+* The XSLT takes the "rights_copyright" column value
+from the [Selected CSV Row](#selecting-the-csv-row) and
+then separates them into individual "rights items" by a comma ",".
+* For each of these "rights items" then has spaces replaced by an
+  underscore "_" and appended to a DataGOV resource root.
+
+So, if the "rights_copyright" value was
+"hello,world,Apple corp,pear,Acme Company LTD", this would create the
+following XML snippet:
+
+```XML
+<dcterms:rights rdf:resource="http://datagov.nationalarchives.gov.uk/resource/hello"/>
+<dcterms:rights rdf:resource="http://datagov.nationalarchives.gov.uk/resource/world"/>
+<dcterms:rights rdf:resource="http://datagov.nationalarchives.gov.uk/resource/Apple_corp"/>
+<dcterms:rights rdf:resource="http://datagov.nationalarchives.gov.uk/resource/pear"/>
+<dcterms:rights rdf:resource="http://datagov.nationalarchives.gov.uk/resource/Acme_Company_LTD"/>
+```
+
+_NOTE:_ One caveat, is if the XSLT comes across a "rights_copyright" item
+        "crown copyright" (regardless how the case appears), this will be
+        translated to `http://datagov.nationalarchives.gov.uk/resource/Crown_copyright`
+
+##### tna:archivistNote Source Detail
+
+Providing the "archivist_note" column exists and contains some content,
+the `tna:archivistNote` element will be produced.
+
+The `tna:archivistNote` element contains a child `tna:ArchivistNote`
+element (_Notice capital A_) and within that a
+`tna:archivistNoteInfo` element is produced, with content sourced directly
+from the "archivist_note" column from the
+[Selected CSV Row](#selecting-the-csv-row).
+
+Also, the XSLT will produce a `tna:archivistNoteDate` element
+if it sees the "date_archivist_note" column exists and contains some content.
+
+###### Sample Input/Output
+
+| archivist_note          | date_archivist_note |
+|-------------------------|---------------------|
+| A sample Archivist Note | 2001-01-01          |
+
+```XML
+<tna:archivistNote>
+  <tna:ArchivistNote>
+    <tna:archivistNoteInfo>A sample Archivist Note</tna:archivistNoteInfo>
+    <tna:archivistNoteDate>2001-01-01</tna:archivistNoteDate>
+  </tna:ArchivistNote>
+</tna:archivistNote>
+```
 
 ##### tna:legalStatus Source Detail
 
