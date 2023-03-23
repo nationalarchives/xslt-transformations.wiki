@@ -393,11 +393,7 @@ from the [Selected CSV Row](#selecting-the-csv-row)
 | tna:googleParentId                        | [Selected CSV Row](#selecting-the-csv-row) | "google_parent_id" column                                                                                                                                                                                                                                                                          | None                                                                                                                                                                     |
 | tna:otherFormatVersionIdentifier          | [Selected CSV Row](#selecting-the-csv-row) | "other_format_version_identifier" column                                                                                                                                                                                                                                                           | None                                                                                                                                                                     |
 | tna:parentDriRef                          | [Selected CSV Row](#selecting-the-csv-row) | "parent_dri_ref" column                                                                                                                                                                                                                                                                            | None                                                                                                                                                                     |
-|                                           |                                            |                                                                                                                                                                                                                                                                                                    |                                                                                                                                                                          |
-|                                           |                                            |                                                                                                                                                                                                                                                                                                    |                                                                                                                                                                          |
-|                                           |                                            |                                                                                                                                                                                                                                                                                                    |                                                                                                                                                                          |
 
-* **TODO:** dcterms:rights
 * **TODO:** "selects" (case_id, case_name, case_summary_id, etc)
 
 ##### dcterms:creator Source Detail
@@ -560,6 +556,43 @@ If the "**legal_status**" value was "**Public Record(s)**", the XSLT would produ
 ```XML
 <tna:legalStatus rdf:resource="http://datagov.nationalarchives.gov.uk/resource/Public_Record(s)" />
 ```
+
+#### Writing the digital file content
+
+Whether the XSLT is writing to a
+`tna:BornDigitalRecord` or a `tna:DigitalFolder`,
+the process of writing `tna:digitalFile` is the same.
+
+The XSLT will produce a `tna:digitalFile` element
+child inside the parent `tna:BornDigitalRecord` or
+`tna:DigitalFolder` element and then also
+create a `tna:DigitalFile` element inside that, i.e.
+
+```XML
+<tna:BornDigitalRecord>
+  <tna:digitalFile>
+    <tna:DigitalFile>
+      <!-- RDF/XML content -->
+    </tna:DigitalFile>
+  </tna:digitalFile>
+</tna:BornDigitalRecord>
+```
+
+The XSLT will then produce a number of RDF/XML
+triples, pulling in some data from the
+original XIP, document and some
+from the [Selected CSV Row](#selecting-the-csv-row).
+
+| RDF/XML Output Field                 | Source (Area)                              | Source (Detail)             | Alterations                                                 |
+|--------------------------------------|--------------------------------------------|-----------------------------|-------------------------------------------------------------|
+| dcterms:modified (Tag 1)             | [Selected CSV Row](#selecting-the-csv-row) | "date_last_modified" column | None                                                        | 
+| dcterms:modified (Tag 2)             | [Selected CSV Row](#selecting-the-csv-row) | "last_modified_date" column | None                                                        |
+| tna:fileIdentifier                   | File                                       | FileRef                     | None                                                        |
+| tna:filePathAndName                  | DeliverableUnit                            | see [File Path](#File Path) | Value comes from `DeliverableUnit`' [File Path](#File Path) |
+| tna:hasRedactedFile                  |                                            |                             |                                                             |
+| tna:hasPresentationManifestationFile |                                            |                             |                                                             |
+
+
 
 ### Observations and Notes
 
