@@ -609,7 +609,7 @@ from the [Selected CSV Row](#selecting-the-csv-row).
   * Followed by a capital "**R**" character
   * Followed by one or more Numbers (0 to 9)
   * Followed by a full-stop "." character
-  * (i.e. "identifier_string<strong>_R123.</strong>567"  )
+  * (i.e. "identifier_string<strong>_R123.</strong>567"   )
 
 3. A `tna:hasRedactedFile` element will be produced
    with the value of the "identifier" column (see step 1),
@@ -629,7 +629,7 @@ from the [Selected CSV Row](#selecting-the-csv-row).
 * Followed by a capital "**P**" character
 * Followed by one or more Numbers (0 to 9)
 * Followed by a full-stop "." character
-* (i.e. "identifier_string<strong>_P123.</strong>567"  )
+* (i.e. "identifier_string<strong>_P123.</strong>567"   )
 
 3. A `tna:hasPresentationManifestationFile` element will be produced
    with the value of the "identifier" column (see step 1),
