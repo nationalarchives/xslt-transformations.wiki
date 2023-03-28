@@ -588,14 +588,16 @@ triples, pulling in some data from the
 original XIP, document and some
 from the [Selected CSV Row](#selecting-the-csv-row).
 
-| RDF/XML Output Field                 | Source (Area)                                    | Source (Detail)                                                                                               | Alterations                                                 |
-|--------------------------------------|--------------------------------------------------|---------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------|
-| dcterms:modified (Tag 1)             | [Selected CSV Row](#selecting-the-csv-row)       | "date_last_modified" column                                                                                   | None                                                        | 
-| dcterms:modified (Tag 2)             | [Selected CSV Row](#selecting-the-csv-row)       | "last_modified_date" column                                                                                   | None                                                        |
-| tna:fileIdentifier                   | File                                             | FileRef                                                                                                       | None                                                        |
-| tna:filePathAndName                  | DeliverableUnit                                  | see [File Path](#File Path)                                                                                   | Value comes from `DeliverableUnit`' [File Path](#File Path) |
-| tna:hasRedactedFile                  | [Redacted CSV Row](#selecting-redacted-csv-rows) | see See [tna:hasRedactedFile Source Detail](#tnahasredactedfile-source-detail)                                |                                                             |
-| tna:hasPresentationManifestationFile | [Redacted CSV Row](#selecting-redacted-csv-rows) | see See [tna:hasPresentationManifestationFile Source Detail](#haspresentationmanifestationfile-source-detail) |                                                             |
+| RDF/XML Output Field                 | Source (Area)                                    | Source (Detail)                                                                                              | Alterations                                                 |
+|--------------------------------------|--------------------------------------------------|--------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------|
+| dcterms:modified (Tag 1)             | [Selected CSV Row](#selecting-the-csv-row)       | "date_last_modified" column                                                                                  | None                                                        | 
+| dcterms:modified (Tag 2)             | [Selected CSV Row](#selecting-the-csv-row)       | "last_modified_date" column                                                                                  | None                                                        |
+| tna:fileIdentifier                   | File                                             | FileRef                                                                                                      | None                                                        |
+| tna:filePathAndName                  | DeliverableUnit                                  | see [File Path](#File Path)                                                                                  | Value comes from `DeliverableUnit`' [File Path](#File Path) |
+| tna:hasRedactedFile                  | [Redacted CSV Row](#selecting-redacted-csv-rows) | see [tna:hasRedactedFile Source Detail](#tnahasredactedfile-source-detail)                                   |                                                             |
+| tna:hasPresentationManifestationFile | [Redacted CSV Row](#selecting-redacted-csv-rows) | see [tna:hasPresentationManifestationFile Source Detail](#tnahaspresentationmanifestationfile-source-detail) |                                                             |
+| tna:isRedactionOf                    | [Selected CSV Row](#selecting-the-csv-row)       | see [tna:isRedactionOf Source Detail](#tnaisredactionof-source-detail)                                       |                                                             |
+| tna:isPresentationOff                | [Selected CSV Row](#selecting-the-csv-row)       | see [tna:isPresentationOff Source Detail](#tnaispresentationoff-source-detail)                               |                                                             |
 
 ##### tna:hasRedactedFile Source Detail
 
@@ -625,13 +627,53 @@ from the [Selected CSV Row](#selecting-the-csv-row).
 2. Providing an "identifier" column value of the
    [Redacted CSV Row](#selecting-redacted-csv-rows) matches
    the following criteria:
-* Contains An underscore "_" character
-* Followed by a capital "**P**" character
-* Followed by one or more Numbers (0 to 9)
-* Followed by a full-stop "." character
-* (i.e. "identifier_string<strong>_P123.</strong>567")
+  * Contains An underscore "_" character
+  * Followed by a capital "**P**" character
+  * Followed by one or more Numbers (0 to 9)
+  * Followed by a full-stop "." character
+  * (i.e. "identifier_string<strong>_P123.</strong>567")
 
 3. A `tna:hasPresentationManifestationFile` element will be produced
+   with the value of the "identifier" column (see step 1),
+   with everything found before
+   the [CSV File Substitution Path](#csv-file-substitution-path)
+   stripped out and removed.
+
+##### tna:isRedactionOf Source Detail
+
+1. The XSLT checks to see if the "identifier" column
+   value of the [Selected CSV Row](#selecting-the-csv-row)
+   is not empty, in which case continue to step 2.
+
+2. Providing an [File Path](#file-path) matches
+   the following criteria
+  * Contains An underscore "_" character
+  * Followed by a capital "**R**" character
+  * Followed by one or more Numbers (0 to 9)
+  * Followed by a full-stop "." character
+  * (i.e. "file_path<strong>_R123.</strong>567")
+
+3. A `tna:isRedactionOf` element will be produced
+   with the value of the "identifier" column (see step 1),
+   with everything found before
+   the [CSV File Substitution Path](#csv-file-substitution-path)
+   stripped out and removed.
+
+##### tna:isPresentationOff Source Detail
+
+1. The XSLT checks to see if the "identifier" column
+   value of the [Selected CSV Row](#selecting-the-csv-row)
+   is not empty, in which case continue to step 2.
+
+2. Providing an [File Path](#file-path) matches
+   the following criteria
+  * Contains An underscore "_" character
+  * Followed by a capital "**P**" character
+  * Followed by one or more Numbers (0 to 9)
+  * Followed by a full-stop "." character
+  * (i.e. "file_path<strong>_P123.</strong>567")
+
+3. A `tna:isPresentationOff` element will be produced
    with the value of the "identifier" column (see step 1),
    with everything found before
    the [CSV File Substitution Path](#csv-file-substitution-path)
